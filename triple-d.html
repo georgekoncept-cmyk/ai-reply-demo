@@ -210,6 +210,20 @@
   .event .e-detail{color:var(--ink-2);font-size:.88rem}
   .event .e-time{margin-left:auto;flex:none;font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;font-size:.8rem;color:var(--ink-3);padding-top:3px}
 
+  /* Supplier thread */
+  .supplier-card{border:1px solid var(--line);border-radius:18px;padding:16px 18px;margin-bottom:16px;background:var(--surface)}
+  .supplier-card h4{margin:0 0 4px;font-size:.8rem;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3)}
+  .supplier-card .s-note{color:var(--ink-2);font-size:.88rem;margin:0 0 12px}
+  .supplier-thread{display:flex;flex-direction:column;gap:9px;max-height:340px;overflow-y:auto;
+    background:var(--chat-bg);border:1px solid var(--line);border-radius:14px;padding:14px 12px;scrollbar-width:thin}
+  .supplier-empty{margin:auto;text-align:center;color:var(--ink-3);font-weight:700;font-size:.9rem;padding:18px;max-width:17rem}
+  .s-bubble{max-width:88%;padding:9px 12px 7px;border-radius:14px;font-size:.92rem;line-height:1.45;
+    box-shadow:0 1px 2px rgba(16,53,41,.12);animation:pop .3s ease both;word-wrap:break-word}
+  .s-bubble.system{align-self:flex-end;background:var(--bubble-out);border-top-right-radius:4px}
+  .s-bubble.supplier{align-self:flex-start;background:var(--bubble-in);border-top-left-radius:4px}
+  .s-bubble .who{display:block;font-size:.68rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:#8a6d35;margin-bottom:3px}
+  .s-bubble .meta{display:block;text-align:right;font-size:.68rem;color:var(--ink-3);margin-top:3px}
+
   /* ---------- Comparison ---------- */
   .compare{display:grid;grid-template-columns:1fr 1fr;gap:18px}
   .compare-card{border-radius:22px;padding:24px;border:1px solid var(--line);background:var(--surface)}
@@ -371,7 +385,7 @@
       <p class="prepared-for"><img class="brand-logo" src="https://tripledholidays.com/brand/triple-d-holidays-logo-240.webp" alt="Triple D Holidays" width="150" loading="eager" onerror="this.style.display='none'" /><span class="pf-label">Prepared for</span><span class="pf-name">Triple D Holidays</span><span class="pf-place">Cape Town, South Africa</span></p>
       <span class="hero-tag"><span class="dot" aria-hidden="true"></span> Live demo · takes about a minute</span>
       <h1>It&rsquo;s <span class="hl">9:47pm</span>. A customer just messaged you.</h1>
-      <p class="sub">This demo is built around Triple D Holidays, your Mount Sierra units in Gardens, and the question you asked us. How does the system check live availability and pricing across your suppliers before it replies to a guest? You are off for the night. Watch the system reply in under 60 seconds, confirm availability and price with the supplier, explain the 35% deposit, and hold the booking in the guest name before the guest books somewhere else.</p>
+      <p class="sub">This demo is built around Triple D Holidays, your Mount Sierra units in Gardens, and the question you asked us. How does the system check live availability and pricing across your suppliers before it replies to a guest? You are off for the night. Watch the system reply in under 60 seconds, message the supplier, keep the guest company while it waits, and only update the guest once the supplier has confirmed availability and price. Then it explains the 35% deposit and holds the booking in the guest name.</p>
       <div class="hero-ctas">
         <button class="btn btn-lime" id="hero-play" type="button">&#9654;&nbsp; Play the demo</button>
         <a class="btn btn-ghost" href="#dashboard">See what you&rsquo;d see</a>
@@ -407,7 +421,7 @@
     <div class="sec-head">
       <span class="sec-num">01 · The live demo</span>
       <h2 id="demo-heading">One enquiry, handled end to end</h2>
-      <p>Press play. On the left is what your guest sees. On the right is everything happening behind the scenes at the same moment. This is a Mount Sierra enquiry built for Triple D Holidays, and it shows exactly how availability and price are confirmed with a supplier before the guest is quoted anything.</p>
+      <p>Press play. On the left is what your guest sees. On the right you can read the message the system sends the supplier, the supplier reply, and everything else happening at the same moment. Notice the order. The supplier confirms first. Only then does the guest hear the outcome. While she waits, the system keeps the conversation warm instead of leaving her hanging.</p>
     </div>
 
     <div class="console">
@@ -465,6 +479,11 @@
             <h4 id="lead-card-title">Triple D Holidays lead card</h4>
             <div class="lead-grid" id="lead-grid"></div>
           </div>
+          <div class="supplier-card" id="supplier-card">
+            <h4>Supplier check · what the supplier sees</h4>
+            <p class="s-note">Mount Sierra confirms personally, so this check goes to the supplier as a message. Where a supplier has a live calendar, the same check reads their live availability and rate instead.</p>
+            <div class="supplier-thread" id="supplier-thread" aria-label="Supplier conversation"></div>
+          </div>
           <ol class="events" id="events"></ol>
         </div>
       </div>
@@ -495,9 +514,9 @@
         <p class="c-sub">The reply goes out before they think of anyone else.</p>
         <ol class="tl">
           <li><span class="tl-time">9:47</span><span class="tl-dot"></span><span class="tl-text"><b>Customer messages you</b>Ready to book, comparing options.</span></li>
-          <li><span class="tl-time">9:47</span><span class="tl-dot"></span><span class="tl-text"><b>Replied in 42 seconds</b>Name, dates and guests captured. Supplier check sent.</span></li>
-          <li><span class="tl-time">9:48</span><span class="tl-dot"></span><span class="tl-text"><b>Supplier checked</b>Live feed where a supplier has one. A clear request where confirmation is personal.</span></li>
-          <li><span class="tl-time">10:07</span><span class="tl-dot"></span><span class="tl-text"><b>Confirmed and held</b>Exact rate quoted only after the supplier confirms. Deposit explained.</span></li>
+          <li><span class="tl-time">9:47</span><span class="tl-dot"></span><span class="tl-text"><b>Replied in 42 seconds</b>Name, dates and guests captured.</span></li>
+          <li><span class="tl-time">9:48</span><span class="tl-dot"></span><span class="tl-text"><b>Supplier messaged, guest kept warm</b>The supplier gets a clear request. Thandi gets friendly conversation about her stay while she waits.</span></li>
+          <li><span class="tl-time">10:07</span><span class="tl-dot"></span><span class="tl-text"><b>Supplier confirms, then guest hears</b>Exact rate shared only after confirmation. Hold confirmed back to the supplier too.</span></li>
         </ol>
         <p class="verdict">Same enquiry. Answered in 42 seconds, confirmed honestly, after hours.</p>
       </div>
@@ -579,12 +598,12 @@
       <div class="step">
         <span class="step-num">02</span>
         <h3>Checks before it quotes</h3>
-        <p>Where a supplier gives a live calendar feed, it checks live availability and rates first. Where confirmation is personal, it asks the supplier and waits for their answer. It never invents availability.</p>
+        <p>Where a supplier gives a live calendar feed, it checks live availability and rates first. Where confirmation is personal, it messages the supplier with the guest name, unit, dates and guest count, then waits for their answer. It never invents availability.</p>
       </div>
       <div class="step">
         <span class="step-num">03</span>
-        <h3>Qualifies, then holds</h3>
-        <p>It collects the guest name, dates, guests and unit. It follows up if a supplier is slow. Once the supplier confirms, it explains the deposit and balance terms and holds the booking in the guest name.</p>
+        <h3>Keeps the guest warm, then holds</h3>
+        <p>While the supplier is confirming, the guest is not left hanging. The system chats about the stay, follows up with the supplier if needed, and shares the outcome once it is confirmed. Then it explains the deposit terms and holds the booking in the guest name.</p>
       </div>
       <div class="step">
         <span class="step-num">04</span>
@@ -616,8 +635,8 @@
         <ul class="check-list">
           <li><span class="ck">&#10003;</span><span><b>Like Mount Sierra today</b><span>Your site says availability and rates are confirmed personally when a guest enquires. The system respects that. It never invents availability.</span></span></li>
           <li><span class="ck">&#10003;</span><span><b>A clear request to the supplier, sent at once</b><span>The guest is answered in under 60 seconds. The supplier receives a clear request with the guest name, unit, dates and guest count, plus what confirmation is needed.</span></span></li>
-          <li><span class="ck">&#10003;</span><span><b>Guest kept informed, supplier chased</b><span>The guest is told the check is under way and when they will hear back. If the supplier is slow, the system follows up automatically. The enquiry never sits forgotten.</span></span></li>
-          <li><span class="ck">&#10003;</span><span><b>Price, deposit and hold come last</b><span>Once the supplier confirms, the guest gets the exact rate and the payment terms. The deposit is 35%, and the balance is due 45 days before arrival. The booking is then held in the guest name.</span></span></li>
+          <li><span class="ck">&#10003;</span><span><b>Guest kept warm, supplier chased</b><span>While the supplier confirms, the system keeps the guest company with friendly conversation about their stay. It says clearly that it is checking and will update them here shortly. If the supplier is slow, the system follows up automatically.</span></span></li>
+          <li><span class="ck">&#10003;</span><span><b>Confirmation first, guest update second</b><span>The supplier replies with availability and the rate. Only then does the guest hear the outcome, the exact price and the payment terms. When the guest agrees, the hold is confirmed back to the supplier in the guest name.</span></span></li>
         </ul>
       </div>
     </div>
@@ -645,7 +664,7 @@
         <h3>Questions owners ask</h3>
         <details>
           <summary>How does it check live availability and pricing across multiple suppliers?</summary>
-          <p>There are two paths. Where a supplier provides a live calendar feed, the system checks live availability and rates for the exact dates before quoting. Where a supplier confirms personally, as your Mount Sierra page describes, it never invents availability. It answers the guest in under 60 seconds, sends the supplier a clear request, tells the guest when they will hear back, and follows up if the supplier is slow. The price, deposit terms and hold only follow once the supplier replies.</p>
+          <p>There are two paths. Where a supplier provides a live calendar feed, the system checks live availability and rates for the exact dates before quoting. Where a supplier confirms personally, as your Mount Sierra page describes, it never invents availability. It answers the guest in under 60 seconds and sends the supplier a clear request with the guest name, unit, dates and guest count. While the supplier confirms, it keeps the guest engaged with friendly conversation about their stay, so nobody is left hanging. It follows up if the supplier is slow. The guest only hears the outcome, price and deposit terms once the supplier has replied, and the hold is then confirmed back to the supplier.</p>
         </details>
         <details>
           <summary>What if a customer asks something unusual?</summary>
@@ -696,29 +715,40 @@
         {who:"customer", time:"9:47 PM", text:"Hi, is the Mount Sierra one bedroom in Gardens available from 13 to 16 March for 2 guests? I saw it from R1,603 a night."},
         {who:"system", time:"9:47 PM", tag:"AI assistant · replied in 42s", text:"Hi, thanks for messaging Triple D Holidays. I will check that with the supplier now. Mount Sierra availability and rates are confirmed personally, so I will only quote once the supplier confirms. Before I send the check, may I have your full name, and do you need parking?"},
         {who:"customer", time:"9:48 PM", text:"Thandi Mokoena. Yes please, parking if possible. The dates are firm."},
-        {who:"system", time:"9:48 PM", text:"Thank you, Thandi. I have sent the supplier your name, dates, guest count and parking request. I will message you here as soon as they confirm the unit and the exact rate. If they take a while, I will follow up with them so your enquiry does not sit waiting."},
-        {who:"system", time:"10:07 PM", tag:"AI assistant · supplier confirmed", text:"Good news, Thandi. The supplier has confirmed the Mount Sierra one bedroom from 13 to 16 March for 2 guests, with parking included. The confirmed rate is R1,603 a night, so R4,809 for 3 nights. To secure it, the deposit is 35%, which is R1,683. The balance of R3,126 is due 45 days before you check in. Shall I hold it in your name while you pay the deposit?"},
+        {who:"system", time:"9:48 PM", text:"Thank you, Thandi. I have just messaged the supplier with your name, dates, guest count and parking request. I am checking with them now and I will confirm here shortly. While we wait, is this a little Cape Town getaway, or are you coming through for something special?"},
+        {who:"customer", time:"9:49 PM", text:"A getaway. It is our anniversary, and our first proper trip to Cape Town together. We are hoping for Table Mountain if the weather behaves."},
+        {who:"system", time:"9:49 PM", text:"Ah, happy anniversary. Gardens is a lovely base for that. You are close to the mountain, and the V&A Waterfront is an easy trip when you fancy a slow evening by the harbour. If the cableway is on your list, going up early usually beats the queues. I am still with the supplier on your dates, and I will update you here as soon as they confirm."},
+        {who:"customer", time:"9:50 PM", text:"That sounds perfect. Fingers crossed the unit is free."},
+        {who:"system", time:"10:07 PM", tag:"AI assistant · supplier confirmed", text:"Good news, Thandi. The supplier has now confirmed the Mount Sierra one bedroom from 13 to 16 March for 2 guests, with parking included. The confirmed rate is R1,603 a night, so R4,809 for 3 nights. To secure it, the deposit is 35%, which is R1,683. The balance of R3,126 is due 45 days before you check in. Shall I hold it in your name while you pay the deposit?"},
         {who:"customer", time:"10:09 PM", text:"Yes please, hold it for me."},
-        {who:"system", time:"10:09 PM", text:"Done. It is held in the name Thandi Mokoena while the deposit is paid. I have sent the deposit instructions here. Once payment lands, your booking is secured, and I will remind you before the balance is due."},
-        {who:"customer", time:"10:10 PM", text:"Perfect, thank you."},
-        {who:"system", time:"10:10 PM", text:"You are welcome, Thandi. Message here any time if your plans change. Enjoy Cape Town."}
+        {who:"system", time:"10:09 PM", text:"Done. It is held in the name Thandi Mokoena while the deposit is paid, and I have confirmed the hold back to the supplier. I have sent the deposit instructions here. Once payment lands, your booking is secured, and I will remind you before the balance is due."},
+        {who:"customer", time:"10:10 PM", text:"Perfect, thank you. Now we can start planning the anniversary properly."},
+        {who:"system", time:"10:10 PM", text:"You are welcome, Thandi. Message here any time if your plans change. Enjoy Cape Town, and happy anniversary again."}
+      ],
+      supplierSteps: [
+        {at:2, who:"system", time:"9:48 PM", tag:"Triple D system to supplier", text:"Good evening, this is Triple D Holidays checking availability. Mount Sierra one bedroom, 13 to 16 March, 2 guests, parking needed. Guest name Thandi Mokoena. Please confirm availability and your best rate for these dates."},
+        {at:6, who:"supplier", time:"10:06 PM", tag:"Supplier reply", text:"Confirmed available. Rate is R1,603 a night. Parking included. Please send guest details to hold."},
+        {at:8, who:"system", time:"10:09 PM", tag:"Triple D system to supplier", text:"Thank you. Please hold the Mount Sierra one bedroom from 13 to 16 March for Thandi Mokoena, 2 guests, parking included. Deposit to follow from the guest."}
       ],
       lead: [
         {label:"Guest", value:"Thandi Mokoena", at:2},
         {label:"Enquiry", value:"Mount Sierra one bedroom, Gardens", at:0},
         {label:"Dates and guests", value:"13 to 16 March · 2 guests · parking", at:2},
-        {label:"Confirmed total", value:"R4,809 for 3 nights", at:4},
-        {label:"Status", value:"Held for Thandi Mokoena, deposit due", at:6}
+        {label:"Supplier check", value:"Messaged 9:48 PM, confirmed 10:06 PM", at:6},
+        {label:"Confirmed total", value:"R4,809 for 3 nights", at:7},
+        {label:"Status", value:"Held for Thandi Mokoena, deposit due", at:9}
       ],
       events: [
         {title:"Enquiry received", detail:"Evening enquiry into the Triple D inbox", time:"9:47 PM", at:0},
         {title:"First reply sent", detail:"Answered in 42 seconds. Name and parking asked, nothing guessed", time:"9:47 PM", at:1},
-        {title:"Supplier check sent", detail:"Guest name, unit, dates, guests and parking sent for confirmation", time:"9:48 PM", at:3},
-        {title:"Follow up guard on", detail:"Supplier chased automatically if slow to confirm", time:"9:48 PM", at:3},
-        {title:"Supplier confirmed", detail:"Availability and exact rate confirmed before quoting the guest", time:"10:07 PM", at:4},
-        {title:"Held in the guest name", detail:"Held for Thandi Mokoena. Deposit terms explained", time:"10:09 PM", at:6},
-        {title:"Logged in CRM", detail:"Guest, dates, supplier and terms recorded", time:"10:09 PM", at:6},
-        {title:"Triple D team notified", detail:"One summary. No action needed tonight", time:"10:10 PM", at:8}
+        {title:"Supplier messaged", detail:"Name, unit, dates, guests and parking sent for confirmation", time:"9:48 PM", at:2},
+        {title:"Guest kept warm", detail:"Friendly chat about her anniversary stay while the supplier confirms", time:"9:49 PM", at:5},
+        {title:"Supplier confirmed", detail:"Availability and rate confirmed before the guest is updated", time:"10:06 PM", at:6},
+        {title:"Guest updated with the outcome", detail:"Confirmed price and deposit terms shared with Thandi", time:"10:07 PM", at:7},
+        {title:"Hold confirmed to supplier", detail:"Supplier asked to hold the unit for Thandi Mokoena", time:"10:09 PM", at:8},
+        {title:"Held in the guest name", detail:"Held for Thandi Mokoena. Deposit instructions sent", time:"10:09 PM", at:9},
+        {title:"Logged in CRM", detail:"Guest, dates, supplier and terms recorded", time:"10:09 PM", at:9},
+        {title:"Triple D team notified", detail:"One summary. No action needed tonight", time:"10:10 PM", at:11}
       ]
     },
     estate: {
@@ -783,6 +813,8 @@
   var leadGrid = document.getElementById("lead-grid");
   var leadCardTitle = document.getElementById("lead-card-title");
   var eventsEl = document.getElementById("events");
+  var supplierCard = document.getElementById("supplier-card");
+  var supplierThread = document.getElementById("supplier-thread");
   var statusPill = document.getElementById("status-pill");
   var timerNum = document.getElementById("timer-num");
   var timerSub = document.getElementById("timer-sub");
@@ -833,6 +865,26 @@
     });
   }
 
+  function renderSupplier(){
+    var sc = scenario();
+    var steps = sc.supplierSteps || [];
+    supplierCard.style.display = steps.length ? "" : "none";
+    supplierThread.innerHTML = "";
+    var shownSteps = steps.filter(function(st){ return shown > st.at; });
+    if(!shownSteps.length){
+      supplierThread.appendChild(el("div", "supplier-empty", "Press play. The message to the supplier will appear here, in step with the guest chat."));
+      return;
+    }
+    shownSteps.forEach(function(st){
+      var b = el("div", "s-bubble " + st.who);
+      if(st.tag) b.appendChild(el("span", "who", st.tag));
+      b.appendChild(document.createTextNode(st.text));
+      b.appendChild(el("span", "meta", st.time));
+      supplierThread.appendChild(b);
+    });
+    supplierThread.scrollTop = supplierThread.scrollHeight;
+  }
+
   function reset(){
     token++;
     playing = false;
@@ -846,6 +898,7 @@
     chat.appendChild(el("div", "chat-date", "Tonight · 9:47 PM"));
     chat.appendChild(el("div", "chat-empty", "Press play and watch a 9:47pm enquiry get handled."));
     renderPanel();
+    renderSupplier();
     timerNum.textContent = "0";
     timerSub.textContent = "Measured from the customer's first message";
     statusPill.textContent = "Waiting for an enquiry…";
@@ -867,6 +920,7 @@
     Array.prototype.forEach.call(eventsEl.children, function(node, i){
       node.classList.toggle("done", last >= sc.events[i].at);
     });
+    renderSupplier();
     var pct = Math.round((shown / sc.steps.length) * 100);
     progressFill.style.width = pct + "%";
     progressLabel.textContent = shown === 0 ? "Ready when you are"
