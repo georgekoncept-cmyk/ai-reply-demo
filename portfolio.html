@@ -227,6 +227,45 @@ h2 .serif{color:var(--green)}
 .work .arrow{font-size:30px;color:var(--faint);transition:color .25s,transform .25s;justify-self:start}
 .work a.row:hover .arrow{color:var(--green);transform:translate(4px,-4px)}
 
+
+/* workflows */
+.wf-filters{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:40px}
+.wf-filters button{background:rgba(5,11,31,.5);border:1.5px solid var(--line);color:var(--ink);border-radius:999px;padding:9px 17px;font-size:14.5px;font-weight:600;transition:border-color .2s,color .2s,background .2s}
+.wf-filters button:hover{border-color:var(--green);color:var(--green)}
+.wf-filters button[aria-pressed="true"]{background:var(--green);border-color:var(--green);color:#04140a}
+.wf-count{font-size:14px;font-weight:600;color:var(--muted);margin-left:6px}
+.wf-grid{display:grid;gap:18px;margin-top:26px}
+@media(min-width:900px){.wf-grid{grid-template-columns:1fr 1fr}}
+.wf{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:26px 26px 22px;display:flex;flex-direction:column;transition:border-color .25s,transform .25s}
+.wf:hover{border-color:rgba(46,224,111,.55);transform:translateY(-4px)}
+.wf[hidden]{display:none}
+.wf-top{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.wf-no{font-weight:800;font-size:14px;color:var(--faint);letter-spacing:.04em}
+.wf-cat{font-size:12.5px;font-weight:700;color:var(--green);background:var(--green-deep);padding:3px 11px;border-radius:999px;white-space:nowrap}
+.wf h3{margin:14px 0 7px;font-size:23px;font-weight:800;letter-spacing:-.015em;line-height:1.18}
+.wf-problem{margin:0;color:var(--muted);font-size:15.5px;line-height:1.55}
+.diagram{list-style:none;margin:22px 0 4px;padding:0;position:relative}
+.diagram::before{content:"";position:absolute;left:11px;top:14px;bottom:14px;width:2px;background:linear-gradient(180deg,var(--amber),var(--green));opacity:.55}
+.node{position:relative;margin:0 0 12px 34px;background:rgba(18,35,92,.45);border:1px solid var(--line);border-radius:14px;padding:10px 15px 11px}
+.node:last-child{margin-bottom:0}
+.node::before{content:"";position:absolute;left:-30px;top:16px;width:12px;height:12px;border-radius:50%;background:var(--bg);border:3px solid var(--muted);z-index:1}
+.node.trigger::before{border-color:var(--amber);background:var(--amber)}
+.node.result{border-color:rgba(46,224,111,.6);background:rgba(12,58,32,.4)}
+.node.result::before{border-color:var(--green);background:var(--green);box-shadow:0 0 14px rgba(46,224,111,.7)}
+.node-kind{display:block;font-size:12px;font-weight:700;color:var(--muted)}
+.node.trigger .node-kind{color:var(--amber)}
+.node.result .node-kind{color:var(--green)}
+.node b{display:block;font-size:16px;font-weight:700;line-height:1.35;margin:2px 0}
+.node-detail{display:block;color:var(--muted);font-size:14px;line-height:1.5}
+.wf-foot{margin-top:auto;padding-top:18px;display:flex;justify-content:space-between;align-items:flex-end;gap:14px;flex-wrap:wrap}
+.wf-tools{margin:0;font-size:13.5px;font-weight:600;color:var(--faint);max-width:30ch}
+.wf-ask{font-size:14.5px;font-weight:700;color:var(--green);text-decoration:none;white-space:nowrap;padding:6px 0}
+.wf-ask:hover{text-decoration:underline}
+.wf-note{margin:34px 0 0;color:var(--muted);font-size:17px;max-width:64ch}
+.wf-note a{color:var(--green);font-weight:700;text-decoration:none}
+.wf-note a:hover{text-decoration:underline}
+@media(max-width:520px){.wf{padding:22px 18px 18px}.wf-count{margin-left:0;width:100%}}
+
 /* process */
 .steps{list-style:none;margin:44px 0 0;padding:0;display:grid;gap:14px}
 @media(min-width:860px){.steps{grid-template-columns:repeat(3,1fr)}}
@@ -300,6 +339,7 @@ footer{margin-top:100px;border-top:1px solid var(--line);background:linear-gradi
       <a href="#night">The problem</a>
       <a href="#systems">Systems</a>
       <a href="#work">Work</a>
+      <a href="#workflows">Workflows</a>
       <a href="#about">About</a>
       <a href="mailto:georgekoncept@gmail.com?subject=Demo%20request%20for%20an%20AI%20automation%20system">Email</a>
       <a class="cta" href="https://wa.me/2348117218630?text=Hi%20George%2C%20I%20saw%20your%20portfolio.%20Please%20send%20me%20the%20two%20minute%20demo%20for%20my%20business." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.4A8.5 8.5 0 1 1 21 11.5z"/><path d="M8.8 9.2c.2 3.2 2.8 5.8 6 6l1.1-2.1-2.6-1.1-1 .9a6.4 6.4 0 0 1-1.9-1.9l.9-1-1.1-2.6z" fill="currentColor" stroke="none"/></svg>WhatsApp George</a>
@@ -476,9 +516,208 @@ footer{margin-top:100px;border-top:1px solid var(--line);background:linear-gradi
       </ul>
     </section>
 
+    <section id="workflows" aria-labelledby="wf-h">
+      <div class="sec-head" data-reveal>
+        <span class="no">04. Workflow library</span>
+        <h2 id="wf-h">Workflows that solve <span class="serif">expensive problems.</span></h2>
+        <p>Twelve systems I build, drawn the way they run. Each diagram starts where the work arrives and ends with the result your team sees. Point at the one that matches your most expensive problem and I will map it to your tools.</p>
+      </div>
+      <div class="wf-filters" role="group" aria-label="Filter workflows by kind of business" data-reveal>
+        <button type="button" data-filter="all" aria-pressed="true">All twelve</button>
+        <button type="button" data-filter="stays" aria-pressed="false">Stays</button>
+        <button type="button" data-filter="lettings" aria-pressed="false">Lettings</button>
+        <button type="button" data-filter="trades" aria-pressed="false">Trades and services</button>
+        <button type="button" data-filter="growth" aria-pressed="false">Growth and creators</button>
+        <span class="wf-count" id="wf-count" aria-live="polite">Showing all 12 workflows</span>
+      </div>
+      <div class="wf-grid" id="wf-grid">
+        <article class="wf" data-cat="stays">
+          <div class="wf-top"><span class="wf-no">W01</span><span class="wf-cat">Holiday homes</span></div>
+          <h3>Guest enquiry to confirmed booking</h3>
+          <p class="wf-problem">A guest asks at night, and the answer depends on a supplier who may not reply until morning.</p>
+          <ol class="diagram" aria-label="How the Guest enquiry to confirmed booking workflow runs">
+              <li class="node trigger"><span class="node-kind">Trigger</span><b>Guest messages on WhatsApp</b><span class="node-detail">Dates, guests and budget arrive in one message.</span></li>
+              <li class="node"><span class="node-kind">Reply</span><b>Guest gets a warm answer in under 60 seconds</b><span class="node-detail">Name collected, stay details confirmed, expectations set honestly.</span></li>
+              <li class="node"><span class="node-kind">Check</span><b>System asks the supplier and waits</b><span class="node-detail">Live price and availability confirmed before any promise is made.</span></li>
+              <li class="node result"><span class="node-kind">Result</span><b>Booking held with proof</b><span class="node-detail">Guest updated, deposit terms sent, dashboard and CRM updated.</span></li>
+          </ol>
+          <div class="wf-foot">
+            <p class="wf-tools">Runs on n8n, Claude, WhatsApp and one dashboard.</p>
+            <a class="wf-ask" href="https://wa.me/2348117218630?text=Hi%20George%2C%20I%20saw%20the%20workflow%20called%20Guest%20enquiry%20to%20confirmed%20booking%20on%20your%20portfolio.%20Can%20you%20build%20it%20for%20my%20business%3F" target="_blank" rel="noopener">Ask George about this one <span aria-hidden="true">↗</span></a>
+          </div>
+        </article>
+        <article class="wf" data-cat="stays">
+          <div class="wf-top"><span class="wf-no">W02</span><span class="wf-cat">Holiday homes</span></div>
+          <h3>Check in details and guest questions</h3>
+          <p class="wf-problem">Guests keep asking about access, parking and the internet password while your team repeats itself.</p>
+          <ol class="diagram" aria-label="How the Check in details and guest questions workflow runs">
+              <li class="node trigger"><span class="node-kind">Trigger</span><b>Booking is confirmed</b><span class="node-detail">Stay dates and guest details land in the system.</span></li>
+              <li class="node"><span class="node-kind">Send</span><b>Access details go out on time</b><span class="node-detail">Directions, parking and house rules sent before arrival.</span></li>
+              <li class="node"><span class="node-kind">Answer</span><b>Common questions answered instantly</b><span class="node-detail">Trained on your property guide, and passed to your team when unsure.</span></li>
+              <li class="node result"><span class="node-kind">Result</span><b>Guests arrive calm and informed</b><span class="node-detail">Your team only handles the questions that truly need a person.</span></li>
+          </ol>
+          <div class="wf-foot">
+            <p class="wf-tools">Runs on WhatsApp, Claude and your property guide.</p>
+            <a class="wf-ask" href="https://wa.me/2348117218630?text=Hi%20George%2C%20I%20saw%20the%20workflow%20called%20Check%20in%20details%20and%20guest%20questions%20on%20your%20portfolio.%20Can%20you%20build%20it%20for%20my%20business%3F" target="_blank" rel="noopener">Ask George about this one <span aria-hidden="true">↗</span></a>
+          </div>
+        </article>
+        <article class="wf" data-cat="stays">
+          <div class="wf-top"><span class="wf-no">W03</span><span class="wf-cat">Holiday homes</span></div>
+          <h3>Owner reports without the spreadsheet chase</h3>
+          <p class="wf-problem">Owners want to know what booked, what earned and what is coming, and someone rebuilds it by hand every month.</p>
+          <ol class="diagram" aria-label="How the Owner reports without the spreadsheet chase workflow runs">
+              <li class="node trigger"><span class="node-kind">Trigger</span><b>Month ends or a booking lands</b><span class="node-detail">Bookings, fees and payouts collected in one place.</span></li>
+              <li class="node"><span class="node-kind">Build</span><b>Report assembled automatically</b><span class="node-detail">Nights sold, income and upcoming stays pulled together.</span></li>
+              <li class="node"><span class="node-kind">Send</span><b>Owner receives a clear summary</b><span class="node-detail">Sent on schedule, in the format owners actually read.</span></li>
+              <li class="node result"><span class="node-kind">Result</span><b>Owners stay informed and stay with you</b><span class="node-detail">No manual spreadsheet rebuild at month end.</span></li>
+          </ol>
+          <div class="wf-foot">
+            <p class="wf-tools">Runs on Supabase, n8n and one dashboard.</p>
+            <a class="wf-ask" href="https://wa.me/2348117218630?text=Hi%20George%2C%20I%20saw%20the%20workflow%20called%20Owner%20reports%20without%20the%20spreadsheet%20chase%20on%20your%20portfolio.%20Can%20you%20build%20it%20for%20my%20business%3F" target="_blank" rel="noopener">Ask George about this one <span aria-hidden="true">↗</span></a>
+          </div>
+        </article>
+        <article class="wf" data-cat="stays">
+          <div class="wf-top"><span class="wf-no">W04</span><span class="wf-cat">Holiday homes</span></div>
+          <h3>Calendar clash guard</h3>
+          <p class="wf-problem">The same nights get promised in two places, and the team finds out when the guest does.</p>
+          <ol class="diagram" aria-label="How the Calendar clash guard workflow runs">
+              <li class="node trigger"><span class="node-kind">Trigger</span><b>New booking or hold is created</b><span class="node-detail">Dates checked against every calendar you use.</span></li>
+              <li class="node"><span class="node-kind">Check</span><b>Clashes flagged before confirmation</b><span class="node-detail">Overlapping holds paused and sent for a quick human decision.</span></li>
+              <li class="node"><span class="node-kind">Sync</span><b>Calendars updated everywhere</b><span class="node-detail">Confirmed dates blocked across channels straight away.</span></li>
+              <li class="node result"><span class="node-kind">Result</span><b>No double bookings to apologise for</b><span class="node-detail">Every channel shows the same truth.</span></li>
+          </ol>
+          <div class="wf-foot">
+            <p class="wf-tools">Runs on n8n, your calendars and one dashboard.</p>
+            <a class="wf-ask" href="https://wa.me/2348117218630?text=Hi%20George%2C%20I%20saw%20the%20workflow%20called%20Calendar%20clash%20guard%20on%20your%20portfolio.%20Can%20you%20build%20it%20for%20my%20business%3F" target="_blank" rel="noopener">Ask George about this one <span aria-hidden="true">↗</span></a>
+          </div>
+        </article>
+        <article class="wf" data-cat="lettings">
+          <div class="wf-top"><span class="wf-no">W05</span><span class="wf-cat">Lettings</span></div>
+          <h3>Tenant updates without the silence</h3>
+          <p class="wf-problem">A tenant reports a fault, hears nothing, then chases. Silence is what turns a small repair into a complaint.</p>
+          <ol class="diagram" aria-label="How the Tenant updates without the silence workflow runs">
+              <li class="node trigger"><span class="node-kind">Trigger</span><b>Tenant reports a problem</b><span class="node-detail">Photos and details collected in one message thread.</span></li>
+              <li class="node"><span class="node-kind">Route</span><b>Job sent to the right contractor</b><span class="node-detail">Urgency judged, contractor notified, tenant told what happens next.</span></li>
+              <li class="node"><span class="node-kind">Update</span><b>Tenant kept informed automatically</b><span class="node-detail">Appointment booked, delays explained, completion confirmed.</span></li>
+              <li class="node result"><span class="node-kind">Result</span><b>Fewer chase messages, happier tenants</b><span class="node-detail">Every repair visible in the dashboard until it is closed.</span></li>
+          </ol>
+          <div class="wf-foot">
+            <p class="wf-tools">Runs on WhatsApp, n8n, Claude and one dashboard.</p>
+            <a class="wf-ask" href="https://wa.me/2348117218630?text=Hi%20George%2C%20I%20saw%20the%20workflow%20called%20Tenant%20updates%20without%20the%20silence%20on%20your%20portfolio.%20Can%20you%20build%20it%20for%20my%20business%3F" target="_blank" rel="noopener">Ask George about this one <span aria-hidden="true">↗</span></a>
+          </div>
+        </article>
+        <article class="wf" data-cat="lettings">
+          <div class="wf-top"><span class="wf-no">W06</span><span class="wf-cat">Lettings</span></div>
+          <h3>Rent reminders that follow up politely</h3>
+          <p class="wf-problem">Rent is late, someone has to chase it, and the awkward message keeps getting delayed.</p>
+          <ol class="diagram" aria-label="How the Rent reminders that follow up politely workflow runs">
+              <li class="node trigger"><span class="node-kind">Trigger</span><b>Rent due date approaches</b><span class="node-detail">Amount and tenant details pulled from your records.</span></li>
+              <li class="node"><span class="node-kind">Remind</span><b>Friendly reminder sent on time</b><span class="node-detail">Payment details included, tone kept warm and clear.</span></li>
+              <li class="node"><span class="node-kind">Follow up</span><b>Late rent chased in steps</b><span class="node-detail">Gentle nudges first, firmer messages later, human alerted if it drags.</span></li>
+              <li class="node result"><span class="node-kind">Result</span><b>Rent collected with less awkwardness</b><span class="node-detail">Payments logged, arrears visible at a glance.</span></li>
+          </ol>
+          <div class="wf-foot">
+            <p class="wf-tools">Runs on n8n, WhatsApp, email and Supabase.</p>
+            <a class="wf-ask" href="https://wa.me/2348117218630?text=Hi%20George%2C%20I%20saw%20the%20workflow%20called%20Rent%20reminders%20that%20follow%20up%20politely%20on%20your%20portfolio.%20Can%20you%20build%20it%20for%20my%20business%3F" target="_blank" rel="noopener">Ask George about this one <span aria-hidden="true">↗</span></a>
+          </div>
+        </article>
+        <article class="wf" data-cat="lettings">
+          <div class="wf-top"><span class="wf-no">W07</span><span class="wf-cat">Lettings</span></div>
+          <h3>Viewing requests booked while you work</h3>
+          <p class="wf-problem">A renter asks about a property on Sunday, and by Monday they have viewed with someone else.</p>
+          <ol class="diagram" aria-label="How the Viewing requests booked while you work workflow runs">
+              <li class="node trigger"><span class="node-kind">Trigger</span><b>Renter asks about a property</b><span class="node-detail">Budget, move in date and household details collected.</span></li>
+              <li class="node"><span class="node-kind">Qualify</span><b>Right questions asked politely</b><span class="node-detail">Only suitable renters take up viewing slots.</span></li>
+              <li class="node"><span class="node-kind">Book</span><b>Viewing placed in the calendar</b><span class="node-detail">Confirmation and reminder sent, no shows followed up.</span></li>
+              <li class="node result"><span class="node-kind">Result</span><b>Your diary fills with real viewers</b><span class="node-detail">Every enquiry logged, even the ones that go quiet.</span></li>
+          </ol>
+          <div class="wf-foot">
+            <p class="wf-tools">Runs on WhatsApp, email, Claude and your calendar.</p>
+            <a class="wf-ask" href="https://wa.me/2348117218630?text=Hi%20George%2C%20I%20saw%20the%20workflow%20called%20Viewing%20requests%20booked%20while%20you%20work%20on%20your%20portfolio.%20Can%20you%20build%20it%20for%20my%20business%3F" target="_blank" rel="noopener">Ask George about this one <span aria-hidden="true">↗</span></a>
+          </div>
+        </article>
+        <article class="wf" data-cat="trades">
+          <div class="wf-top"><span class="wf-no">W08</span><span class="wf-cat">Roofing and trades</span></div>
+          <h3>Unsold quote follow up</h3>
+          <p class="wf-problem">Quotes go out, homeowners go quiet, and nobody has time to chase every single one.</p>
+          <ol class="diagram" aria-label="How the Unsold quote follow up workflow runs">
+              <li class="node trigger"><span class="node-kind">Trigger</span><b>Quote is sent</b><span class="node-detail">Job value, address and homeowner details logged.</span></li>
+              <li class="node"><span class="node-kind">Follow up</span><b>Polite check ins on a schedule</b><span class="node-detail">Messages that answer objections and offer a call or a start date.</span></li>
+              <li class="node"><span class="node-kind">Revive</span><b>Quiet quotes get a final nudge</b><span class="node-detail">A clear reason to reply, then a clean close if they say no.</span></li>
+              <li class="node result"><span class="node-kind">Result</span><b>More quotes turn into booked jobs</b><span class="node-detail">Your team only steps in when the homeowner replies.</span></li>
+          </ol>
+          <div class="wf-foot">
+            <p class="wf-tools">Runs on n8n, Claude, email and WhatsApp.</p>
+            <a class="wf-ask" href="https://wa.me/2348117218630?text=Hi%20George%2C%20I%20saw%20the%20workflow%20called%20Unsold%20quote%20follow%20up%20on%20your%20portfolio.%20Can%20you%20build%20it%20for%20my%20business%3F" target="_blank" rel="noopener">Ask George about this one <span aria-hidden="true">↗</span></a>
+          </div>
+        </article>
+        <article class="wf" data-cat="trades">
+          <div class="wf-top"><span class="wf-no">W09</span><span class="wf-cat">Appointments</span></div>
+          <h3>Missed appointment rebooking</h3>
+          <p class="wf-problem">Someone misses a slot, the hour is wasted, and rebooking depends on whoever remembers.</p>
+          <ol class="diagram" aria-label="How the Missed appointment rebooking workflow runs">
+              <li class="node trigger"><span class="node-kind">Trigger</span><b>Appointment is missed or cancelled</b><span class="node-detail">The empty slot is spotted straight away.</span></li>
+              <li class="node"><span class="node-kind">Offer</span><b>New times offered within minutes</b><span class="node-detail">The customer picks a time that suits them, day or night.</span></li>
+              <li class="node"><span class="node-kind">Confirm</span><b>Reminder sent before the new slot</b><span class="node-detail">Directions and preparation notes included.</span></li>
+              <li class="node result"><span class="node-kind">Result</span><b>Empty hours get filled again</b><span class="node-detail">No manual chasing, no forgotten customers.</span></li>
+          </ol>
+          <div class="wf-foot">
+            <p class="wf-tools">Runs on WhatsApp, email and your calendar.</p>
+            <a class="wf-ask" href="https://wa.me/2348117218630?text=Hi%20George%2C%20I%20saw%20the%20workflow%20called%20Missed%20appointment%20rebooking%20on%20your%20portfolio.%20Can%20you%20build%20it%20for%20my%20business%3F" target="_blank" rel="noopener">Ask George about this one <span aria-hidden="true">↗</span></a>
+          </div>
+        </article>
+        <article class="wf" data-cat="trades">
+          <div class="wf-top"><span class="wf-no">W10</span><span class="wf-cat">Local services</span></div>
+          <h3>Review requests after a finished job</h3>
+          <p class="wf-problem">Happy customers mean to leave a review, then life happens and the moment passes.</p>
+          <ol class="diagram" aria-label="How the Review requests after a finished job workflow runs">
+              <li class="node trigger"><span class="node-kind">Trigger</span><b>Job is marked complete</b><span class="node-detail">Customer details pulled from the booking.</span></li>
+              <li class="node"><span class="node-kind">Ask</span><b>Review request sent while it is fresh</b><span class="node-detail">One tap link, friendly wording, no pressure.</span></li>
+              <li class="node"><span class="node-kind">Nudge</span><b>One gentle reminder if needed</b><span class="node-detail">Sent once, then left alone.</span></li>
+              <li class="node result"><span class="node-kind">Result</span><b>More reviews where buyers look</b><span class="node-detail">Unhappy replies routed to you privately first.</span></li>
+          </ol>
+          <div class="wf-foot">
+            <p class="wf-tools">Runs on n8n, WhatsApp, email and your review page.</p>
+            <a class="wf-ask" href="https://wa.me/2348117218630?text=Hi%20George%2C%20I%20saw%20the%20workflow%20called%20Review%20requests%20after%20a%20finished%20job%20on%20your%20portfolio.%20Can%20you%20build%20it%20for%20my%20business%3F" target="_blank" rel="noopener">Ask George about this one <span aria-hidden="true">↗</span></a>
+          </div>
+        </article>
+        <article class="wf" data-cat="growth">
+          <div class="wf-top"><span class="wf-no">W11</span><span class="wf-cat">Any business</span></div>
+          <h3>Lead qualification and CRM logging</h3>
+          <p class="wf-problem">Enquiries arrive in five places, details get copied by hand, and good leads slip through.</p>
+          <ol class="diagram" aria-label="How the Lead qualification and CRM logging workflow runs">
+              <li class="node trigger"><span class="node-kind">Trigger</span><b>Enquiry lands on any channel</b><span class="node-detail">WhatsApp, email and website chat watched around the clock.</span></li>
+              <li class="node"><span class="node-kind">Qualify</span><b>Budget, timing and need collected</b><span class="node-detail">Time wasters filtered kindly, real buyers moved to the front.</span></li>
+              <li class="node"><span class="node-kind">Log</span><b>Everything written to your CRM</b><span class="node-detail">Name, need, budget and next step saved without typing.</span></li>
+              <li class="node result"><span class="node-kind">Result</span><b>A pipeline you can actually trust</b><span class="node-detail">Follow up tasks created so no lead goes cold.</span></li>
+          </ol>
+          <div class="wf-foot">
+            <p class="wf-tools">Runs on Claude, n8n, Supabase and your CRM.</p>
+            <a class="wf-ask" href="https://wa.me/2348117218630?text=Hi%20George%2C%20I%20saw%20the%20workflow%20called%20Lead%20qualification%20and%20CRM%20logging%20on%20your%20portfolio.%20Can%20you%20build%20it%20for%20my%20business%3F" target="_blank" rel="noopener">Ask George about this one <span aria-hidden="true">↗</span></a>
+          </div>
+        </article>
+        <article class="wf" data-cat="growth">
+          <div class="wf-top"><span class="wf-no">W12</span><span class="wf-cat">Creators</span></div>
+          <h3>YouTube idea to published video</h3>
+          <p class="wf-problem">A channel stalls because every video needs an idea, a script, a voice, visuals and an edit.</p>
+          <ol class="diagram" aria-label="How the YouTube idea to published video workflow runs">
+              <li class="node trigger"><span class="node-kind">Trigger</span><b>Publishing day arrives</b><span class="node-detail">The system starts from your channel niche, no title needed.</span></li>
+              <li class="node"><span class="node-kind">Create</span><b>Idea, script and voiceover generated</b><span class="node-detail">Long videos and Shorts, with review only if you opt in.</span></li>
+              <li class="node"><span class="node-kind">Assemble</span><b>Visuals, captions and edit completed</b><span class="node-detail">Thumbnail selected and keywords researched.</span></li>
+              <li class="node result"><span class="node-kind">Result</span><b>A finished video ready to publish</b><span class="node-detail">Output stays consistent even in a busy week.</span></li>
+          </ol>
+          <div class="wf-foot">
+            <p class="wf-tools">Runs on Built in engine, creator dashboard and worker queue.</p>
+            <a class="wf-ask" href="https://wa.me/2348117218630?text=Hi%20George%2C%20I%20saw%20the%20workflow%20called%20YouTube%20idea%20to%20published%20video%20on%20your%20portfolio.%20Can%20you%20build%20it%20for%20my%20business%3F" target="_blank" rel="noopener">Ask George about this one <span aria-hidden="true">↗</span></a>
+          </div>
+        </article>
+      </div>
+      <p class="wf-note" data-reveal>Do not see your problem here? If work arrives by message and then waits on a person, there is probably a workflow for it. <a href="https://wa.me/2348117218630?text=Hi%20George%2C%20my%20business%20loses%20time%20and%20money%20on%20something%20your%20portfolio%20does%20not%20list.%20Can%20we%20talk%3F" target="_blank" rel="noopener">Tell me what it is on WhatsApp</a> and I will tell you honestly whether automation fixes it.</p>
+    </section>
+
     <section id="process" aria-labelledby="proc-h">
       <div class="sec-head" data-reveal>
-        <span class="no">04. How it gets built</span>
+        <span class="no">05. How it gets built</span>
         <h2 id="proc-h">Three steps to <span class="serif">never missing one.</span></h2>
       </div>
       <ol class="steps">
@@ -490,7 +729,7 @@ footer{margin-top:100px;border-top:1px solid var(--line);background:linear-gradi
 
     <section id="about" aria-labelledby="about-h">
       <div class="sec-head" data-reveal>
-        <span class="no">05. The builder</span>
+        <span class="no">06. The builder</span>
         <h2 id="about-h">George, <span class="serif">briefly.</span></h2>
       </div>
       <div class="about-grid">
@@ -734,6 +973,30 @@ footer{margin-top:100px;border-top:1px solid var(--line);background:linear-gradi
     pipe.appendChild(b);
   });
   setStage(0);
+
+
+  /* ---------- workflow filter ---------- */
+  var wfBtns = Array.prototype.slice.call(document.querySelectorAll(".wf-filters button"));
+  var wfCards = Array.prototype.slice.call(document.querySelectorAll(".wf"));
+  var wfCount = document.getElementById("wf-count");
+  wfBtns.forEach(function(btn){
+    btn.addEventListener("click", function(){
+      var f = btn.dataset.filter, shown = 0;
+      wfBtns.forEach(function(b){ b.setAttribute("aria-pressed", b === btn ? "true" : "false"); });
+      wfCards.forEach(function(card){
+        var show = f === "all" || card.dataset.cat === f;
+        card.hidden = !show;
+        if (show) shown++;
+      });
+      wfCount.textContent = f === "all"
+        ? "Showing all " + shown + " workflows"
+        : "Showing " + shown + " workflows for " + btn.textContent.toLowerCase();
+      if (window.gsap && !reduced){
+        gsap.from(wfCards.filter(function(c){ return !c.hidden; }),
+          {y:22, opacity:0, duration:.5, stagger:.06, ease:"power3.out", clearProps:"all"});
+      }
+    });
+  });
 
   /* ---------- copy email ---------- */
   var copyBtn = document.getElementById("copy-email");
