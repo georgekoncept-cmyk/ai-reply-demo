@@ -1,0 +1,1036 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>AI Reply Demo for Triple D Holidays — George</title>
+<meta name="description" content="Prepared for Triple D Holidays, Cape Town: watch an AI reply system answer an evening Mount Sierra enquiry in under 60 seconds, check availability honestly across suppliers, explain the 35% deposit, and hold the booking." />
+<style>
+  :root{
+    --bg:#f8f6f0; --surface:#fffdf8; --surface-2:#faf6ed;
+    --ink:#103529; --ink-2:#3d5047; --ink-3:#7a8578;
+    --line:#ded8cc; --line-strong:#cdbb94;
+    --teal:#103529; --teal-deep:#092e20; --green:#a58648; --green-soft:#f3ead6;
+    --lime:#e5bd73; --amber:#d8b766;
+    --chat-bg:#f3efe4; --bubble-in:#fffdf8; --bubble-out:#e9e8d2;
+    --shadow:0 18px 45px rgba(16,53,41,.14);
+    --radius:20px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#092e20; --surface:#102c22; --surface-2:#173e30;
+      --ink:#f8f6f0; --ink-2:#e8e2d2; --ink-3:#cdbb94;
+      --line:#2a4a3c; --line-strong:#a58648;
+      --green-soft:#2a3d2e;
+      --chat-bg:#0d2a20; --bubble-in:#18362d; --bubble-out:#44543a;
+      --shadow:0 18px 45px rgba(0,0,0,.45);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto}
+    *,*::before,*::after{animation-duration:.001s !important;transition-duration:.001s !important}
+  }
+  body{
+    margin:0;background:var(--bg);color:var(--ink);
+    font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;
+    font-size:16.5px;line-height:1.55;-webkit-font-smoothing:antialiased;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+  }
+  h1,h2,h3{font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;line-height:1.12;margin:0;letter-spacing:-.01em}
+  p{margin:0}
+  button{font:inherit;cursor:pointer;min-height:44px}
+  a{color:inherit}
+  .wrap{max-width:1140px;margin:0 auto;padding:18px 18px 40px}
+  .mono{font-family:"Helvetica Neue",Helvetica,Arial,sans-serif}
+
+  /* ---------- Hero ---------- */
+  .hero{
+    background:
+      radial-gradient(560px 300px at 88% -10%, rgba(229,189,115,.20), transparent 60%),
+      radial-gradient(700px 420px at -10% 110%, rgba(165,134,72,.28), transparent 60%),
+      linear-gradient(150deg,#173e30 0%,#092e20 68%);
+    color:#f8f6f0;border-radius:28px;padding:clamp(26px,5vw,52px);
+    display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(24px,4vw,48px);align-items:center;
+    box-shadow:var(--shadow);overflow:hidden;position:relative;
+  }
+  .hero-tag{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.09);
+    border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:6px 14px;
+    font-size:.82rem;font-weight:700;letter-spacing:.02em}
+  .hero-tag .dot{width:8px;height:8px;border-radius:50%;background:var(--lime);
+    box-shadow:0 0 0 0 rgba(229,189,115,.55);animation:pulse 2.2s infinite}
+  .prepared-for{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;
+    margin-bottom:20px;padding-bottom:18px;border-bottom:1px solid rgba(255,255,255,.16)}
+  .prepared-for .pf-label{font-size:.78rem;font-weight:800;letter-spacing:.12em;
+    text-transform:uppercase;color:var(--lime)}
+  .prepared-for .pf-name{font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;
+    font-size:clamp(1.35rem,3.4vw,1.75rem);font-weight:800;color:#fff;line-height:1.15}
+  .prepared-for .pf-place{color:#d8cdb4;font-weight:700;font-size:.92rem}
+  @keyframes pulse{70%{box-shadow:0 0 0 8px rgba(229,189,115,0)}100%{box-shadow:0 0 0 0 rgba(229,189,115,0)}}
+  .hero h1{font-size:clamp(2rem,5.4vw,3.35rem);font-weight:800;margin:18px 0 14px}
+  .hero h1 .hl{color:var(--lime)}
+  .hero .sub{color:#e8e2d2;font-size:clamp(1rem,2.4vw,1.14rem);max-width:34rem}
+  .hero-ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;border-radius:999px;
+    padding:13px 24px;font-weight:800;font-size:.98rem;border:1px solid transparent;
+    text-decoration:none;transition:transform .15s ease,background .15s ease;min-height:48px}
+  .btn:active{transform:scale(.98)}
+  .btn-lime{background:var(--lime);color:#103529}
+  .btn-lime:hover{background:#e6c17c}
+  .btn-ghost{background:transparent;color:#f8f6f0;border-color:rgba(255,255,255,.35)}
+  .btn-ghost:hover{background:rgba(255,255,255,.08)}
+  .btn-teal{background:var(--teal);color:#fff}
+  .btn-teal:hover{background:#173e30}
+  .btn-email-cta{flex-wrap:wrap;row-gap:2px;text-align:center;overflow-wrap:anywhere;max-width:100%}
+  .hero-stats{display:flex;flex-wrap:wrap;gap:10px 26px;margin-top:28px;color:#d8cdb4;font-size:.9rem;font-weight:600}
+  .hero-stats b{color:#fff;font-family:"Helvetica Neue",Helvetica,Arial,sans-serif}
+
+  .night-card{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);
+    border-radius:22px;padding:22px;backdrop-filter:blur(4px)}
+  .night-clock{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:16px}
+  .night-clock .time{font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;font-size:2.1rem;font-weight:600;letter-spacing:.01em;white-space:nowrap}
+  .night-clock .when{color:#d8cdb4;font-size:.85rem;font-weight:700;text-align:right}
+  .notif{background:#fff;color:#103529;border-radius:16px;padding:13px 15px;margin-bottom:10px;
+    box-shadow:0 10px 24px rgba(0,0,0,.25)}
+  .notif .n-head{display:flex;justify-content:space-between;gap:10px;font-size:.74rem;
+    font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:#6d7a6e;margin-bottom:4px}
+  .notif .n-body{font-size:.95rem;font-weight:600;line-height:1.4}
+  .notif.reply{background:var(--bubble-out)}
+  .notif .n-head .ok{color:#8a6d35}
+  .notif.booked{display:flex;align-items:center;gap:11px;font-weight:800;font-size:.95rem}
+  .notif.booked .tick{flex:none;width:30px;height:30px;border-radius:50%;background:var(--green);
+    color:#fff;display:grid;place-items:center;font-size:.95rem}
+  .notif.booked small{display:block;font-weight:600;color:#5a6b5e;font-size:.82rem}
+
+  /* ---------- Sections ---------- */
+  section{margin-top:clamp(40px,7vw,72px)}
+  .sec-head{max-width:44rem;margin-bottom:24px}
+  .sec-head h2{font-size:clamp(1.55rem,4vw,2.2rem);font-weight:800;margin-bottom:10px}
+  .sec-head p{color:var(--ink-2)}
+  .sec-num{font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;font-size:.85rem;font-weight:600;color:var(--green);
+    display:block;margin-bottom:8px}
+
+  /* ---------- Demo console ---------- */
+  .console{background:var(--surface);border:1px solid var(--line);border-radius:26px;
+    box-shadow:var(--shadow);overflow:hidden}
+  .console-bar{display:flex;flex-wrap:wrap;align-items:center;gap:12px;
+    padding:16px clamp(16px,3vw,26px);border-bottom:1px solid var(--line);background:var(--surface-2)}
+  .tabs{display:flex;gap:8px;flex:1 1 auto;flex-wrap:wrap}
+  .tab{border:1px solid var(--line-strong);background:var(--surface);color:var(--ink-2);
+    border-radius:999px;padding:10px 18px;font-weight:800;font-size:.92rem;transition:all .15s}
+  .tab:hover{border-color:var(--green);color:var(--ink)}
+  .tab[aria-pressed="true"]{background:var(--teal);border-color:var(--teal);color:#fff}
+  .controls{display:flex;align-items:center;gap:10px}
+  .ctl-btn{border:1px solid var(--line-strong);background:var(--surface);color:var(--ink);
+    border-radius:999px;padding:10px 18px;font-weight:800;font-size:.92rem;display:inline-flex;gap:8px;align-items:center}
+  .ctl-btn.primary{background:var(--green);border-color:var(--green);color:#fff}
+  .ctl-btn.primary:hover{background:#173e30}
+  .progress-row{display:flex;align-items:center;gap:14px;padding:12px clamp(16px,3vw,26px) 0}
+  .progress-track{flex:1;height:6px;border-radius:99px;background:var(--line);overflow:hidden}
+  .progress-fill{height:100%;width:0;background:var(--green);border-radius:99px;transition:width .5s ease}
+  .progress-label{font-size:.83rem;font-weight:700;color:var(--ink-3);white-space:nowrap}
+
+  .console-grid{display:grid;grid-template-columns:minmax(300px,410px) minmax(0,1fr);
+    gap:clamp(18px,3.5vw,36px);padding:clamp(16px,3vw,28px);align-items:start}
+  .console-grid>*{min-width:0}
+
+  /* Phone */
+  .phone{background:#092e20;border-radius:40px;padding:11px;box-shadow:0 24px 50px rgba(9,46,32,.35);
+    max-width:410px;width:100%;margin:0 auto}
+  .phone-screen{border-radius:31px;overflow:hidden;background:var(--chat-bg);display:flex;flex-direction:column}
+  .phone-head{background:var(--teal-deep);color:#fff;padding:14px 16px 12px;display:flex;align-items:center;gap:11px}
+  .avatar{flex:none;width:40px;height:40px;border-radius:50%;background:linear-gradient(140deg,#d8b766,#103529);
+    display:grid;place-items:center;font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;font-weight:800;font-size:.95rem;color:#fff}
+  .phone-head>span:nth-child(2){flex:1;min-width:0}
+  .phone-head .biz{display:block;font-weight:800;font-size:.87rem;line-height:1.25;
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .phone-head .presence{font-size:.78rem;color:#e6c17c;display:flex;align-items:center;gap:5px;white-space:nowrap}
+  .presence .dot{width:7px;height:7px;border-radius:50%;background:#d8b766}
+  .phone-head .ai-chip{margin-left:auto;font-size:.7rem;font-weight:800;letter-spacing:.04em;
+    background:rgba(229,189,115,.18);color:var(--lime);border:1px solid rgba(229,189,115,.4);
+    padding:4px 9px;border-radius:999px;white-space:nowrap}
+  .chat{height:472px;overflow-y:auto;padding:16px 13px 10px;display:flex;flex-direction:column;gap:9px;
+    scrollbar-width:thin;position:relative}
+  .chat-date{align-self:center;background:var(--surface);color:var(--ink-3);font-size:.72rem;font-weight:800;
+    padding:4px 12px;border-radius:8px;box-shadow:0 1px 2px rgba(0,0,0,.08)}
+  .bubble{max-width:84%;padding:9px 12px 7px;border-radius:14px;font-size:.94rem;line-height:1.45;
+    box-shadow:0 1px 2px rgba(16,53,41,.12);animation:pop .3s ease both;word-wrap:break-word}
+  @keyframes pop{from{opacity:0;transform:translateY(7px) scale(.98)}to{opacity:1;transform:none}}
+  .bubble.customer{align-self:flex-start;background:var(--bubble-in);border-top-left-radius:4px}
+  .bubble.system{align-self:flex-end;background:var(--bubble-out);border-top-right-radius:4px}
+  .bubble .who{display:block;font-size:.68rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;
+    color:#8a6d35;margin-bottom:3px}
+  .bubble .meta{display:block;text-align:right;font-size:.68rem;color:var(--ink-3);margin-top:3px}
+  .bubble .meta .ticks{color:#a58648;font-weight:700;letter-spacing:-2px;margin-left:4px}
+  .typing{align-self:flex-end;background:var(--bubble-out);border-radius:14px;border-top-right-radius:4px;
+    padding:13px 15px;display:flex;gap:5px;box-shadow:0 1px 2px rgba(16,53,41,.12)}
+  .typing span{width:7px;height:7px;border-radius:50%;background:#a58648;animation:blink 1s infinite}
+  .typing span:nth-child(2){animation-delay:.18s}.typing span:nth-child(3){animation-delay:.36s}
+  @keyframes blink{0%,80%,100%{opacity:.3;transform:translateY(0)}40%{opacity:1;transform:translateY(-2px)}}
+  .chat-empty{margin:auto;text-align:center;color:var(--ink-3);font-weight:700;font-size:.92rem;padding:20px;max-width:15rem}
+  .phone-input{display:flex;align-items:center;gap:9px;padding:10px 12px calc(10px + env(safe-area-inset-bottom,0px))}
+  .phone-input .field{flex:1;background:var(--bubble-in);border-radius:999px;padding:11px 16px;
+    color:var(--ink-3);font-size:.9rem;font-weight:600}
+  .phone-input .send{flex:none;width:44px;height:44px;border-radius:50%;background:var(--green);
+    color:#fff;display:grid;place-items:center;font-size:1.05rem}
+
+  /* Behind the scenes */
+  .panel-head{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:16px}
+  .panel-head h3{font-size:1.18rem;font-weight:800}
+  .status-pill{margin-left:auto;font-size:.8rem;font-weight:800;padding:6px 13px;border-radius:999px;
+    background:var(--surface-2);border:1px solid var(--line-strong);color:var(--ink-2);white-space:nowrap}
+  .status-pill.live{background:var(--green-soft);border-color:var(--green);color:#8a6d35}
+  @media (prefers-color-scheme: dark){.status-pill.live{color:#e6c17c}}
+  .timer-card{display:flex;align-items:center;gap:18px;background:var(--teal-deep);color:#f8f6f0;
+    border-radius:18px;padding:18px 20px;margin-bottom:16px}
+  .timer-num{font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;font-size:2.5rem;font-weight:600;line-height:1;min-width:5.6rem}
+  .timer-num small{font-size:1rem;color:#e6c17c}
+  .timer-card .t-label{font-weight:800;font-size:.98rem}
+  .timer-card .t-sub{color:#d8cdb4;font-size:.86rem}
+  .timer-card .under{margin-left:auto;flex:none;background:rgba(229,189,115,.16);color:var(--lime);
+    border:1px solid rgba(229,189,115,.45);font-weight:800;font-size:.8rem;padding:6px 12px;border-radius:999px}
+  .lead-card{border:1px solid var(--line);border-radius:18px;padding:16px 18px;margin-bottom:16px;background:var(--surface-2)}
+  .lead-card h4{margin:0 0 12px;font-size:.8rem;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3)}
+  .lead-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px 18px}
+  .lead-field .lf-label{font-size:.74rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--ink-3)}
+  .lead-field .lf-value{font-weight:800;font-size:.97rem;color:var(--ink-3);transition:color .3s}
+  .lead-field.filled .lf-value{color:var(--ink)}
+  .events{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+  .event{display:flex;gap:13px;padding:11px 2px;border-top:1px dashed var(--line);opacity:.42;transition:opacity .35s}
+  .event:first-child{border-top:none}
+  .event .e-dot{flex:none;width:27px;height:27px;border-radius:50%;border:2px solid var(--line-strong);
+    display:grid;place-items:center;font-size:.8rem;font-weight:800;color:transparent;background:var(--surface);
+    transition:all .3s;margin-top:1px}
+  .event.done{opacity:1}
+  .event.done .e-dot{background:var(--green);border-color:var(--green);color:#fff;transform:scale(1.06)}
+  .event .e-title{font-weight:800;font-size:.96rem;line-height:1.3}
+  .event .e-detail{color:var(--ink-2);font-size:.88rem}
+  .event .e-time{margin-left:auto;flex:none;font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;font-size:.8rem;color:var(--ink-3);padding-top:3px}
+
+  /* ---------- Comparison ---------- */
+  .compare{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  .compare-card{border-radius:22px;padding:24px;border:1px solid var(--line);background:var(--surface)}
+  .compare-card.bad{opacity:.92}
+  .compare-card.good{background:var(--teal-deep);color:#f8f6f0;border-color:transparent;box-shadow:var(--shadow)}
+  .compare-card h3{font-size:1.15rem;font-weight:800;margin-bottom:4px}
+  .compare-card .c-sub{font-size:.9rem;color:var(--ink-2);margin-bottom:18px}
+  .compare-card.good .c-sub{color:#d8cdb4}
+  .tl{list-style:none;margin:0;padding:0;position:relative}
+  .tl::before{content:"";position:absolute;left:52px;top:8px;bottom:8px;width:2px;background:var(--line)}
+  .compare-card.good .tl::before{background:rgba(255,255,255,.18)}
+  .tl li{display:flex;gap:16px;padding:8px 0;position:relative;align-items:baseline}
+  .tl .tl-time{flex:none;width:44px;text-align:right;font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;font-size:.83rem;font-weight:600}
+  .tl .tl-dot{flex:none;width:11px;height:11px;border-radius:50%;background:var(--ink-3);
+    position:relative;z-index:1;transform:translateY(1px)}
+  .compare-card.good .tl-dot{background:var(--lime)}
+  .tl .tl-text{font-size:.95rem}
+  .tl .tl-text b{display:block}
+  .compare-card .verdict{margin-top:16px;font-weight:800;font-size:.95rem}
+  .compare-card.bad .verdict{color:#b3543f}
+  .compare-card.good .verdict{color:var(--lime)}
+
+  /* ---------- Dashboard ---------- */
+  .dash{background:var(--surface);border:1px solid var(--line);border-radius:26px;box-shadow:var(--shadow);overflow:hidden}
+  .dash-bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:16px clamp(16px,3vw,26px);
+    border-bottom:1px solid var(--line);background:var(--surface-2)}
+  .dash-bar .d-title{font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;font-weight:800;font-size:1.05rem}
+  .dash-bar .d-note{color:var(--ink-3);font-size:.85rem;font-weight:600}
+  .dash-filters{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
+  .filter-btn{border:1px solid var(--line-strong);background:var(--surface);color:var(--ink-2);
+    border-radius:999px;padding:8px 16px;font-weight:800;font-size:.88rem}
+  .filter-btn[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+  .dash-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);
+    border-bottom:1px solid var(--line)}
+  .stat{background:var(--surface);padding:18px clamp(14px,2.5vw,24px)}
+  .stat .s-num{font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;font-size:1.7rem;font-weight:800;line-height:1.1}
+  .stat .s-num .unit{font-size:.95rem;color:var(--green);font-weight:800}
+  .stat .s-label{color:var(--ink-3);font-size:.83rem;font-weight:700;margin-top:2px}
+  .inbox{list-style:none;margin:0;padding:8px clamp(10px,2vw,18px) 14px}
+  .inbox li{display:flex;align-items:center;gap:14px;padding:13px 10px;border-bottom:1px solid var(--line)}
+  .inbox li:last-child{border-bottom:none}
+  .inbox .i-avatar{flex:none;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;
+    font-weight:800;font-size:.85rem;color:#fff;background:linear-gradient(140deg,#a58648,#103529)}
+  .inbox .i-main{flex:1;min-width:0}
+  .inbox .i-name{font-weight:800;font-size:.96rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .inbox .i-msg{color:var(--ink-2);font-size:.88rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .inbox .i-side{flex:none;text-align:right}
+  .inbox .i-time{display:block;font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;font-size:.76rem;color:var(--ink-3);margin-bottom:4px}
+  .pill{display:inline-block;font-size:.72rem;font-weight:800;letter-spacing:.03em;padding:4px 10px;border-radius:999px}
+  .pill.booked{background:var(--green-soft);color:#8a6d35}
+  .pill.qualified{background:#f3ead6;color:#103529}
+  .pill.human{background:#faf0da;color:#8a6d35}
+  @media (prefers-color-scheme: dark){
+    .pill.booked{color:#e6c17c}.pill.qualified{background:#2a3d2e;color:#e6c17c}.pill.human{background:#3a3320;color:#e5bd73}
+  }
+  .inbox-empty{padding:22px;text-align:center;color:var(--ink-3);font-weight:700;display:none}
+
+  /* ---------- How it works ---------- */
+  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+  .step{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:22px}
+  .step .step-num{font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;font-weight:600;color:var(--green);font-size:.9rem;
+    display:inline-grid;place-items:center;width:38px;height:38px;border-radius:12px;background:var(--green-soft);margin-bottom:14px}
+  .step h3{font-size:1.05rem;font-weight:800;margin-bottom:7px}
+  .step p{color:var(--ink-2);font-size:.93rem}
+
+  /* ---------- Handles + FAQ ---------- */
+  .split{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:24px}
+  .card h3{font-size:1.12rem;font-weight:800;margin-bottom:14px}
+  .check-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px}
+  .check-list li{display:flex;gap:11px;font-size:.96rem}
+  .check-list .ck{flex:none;width:24px;height:24px;border-radius:50%;background:var(--green-soft);
+    color:#8a6d35;display:grid;place-items:center;font-size:.8rem;font-weight:800;margin-top:1px}
+  @media (prefers-color-scheme: dark){.check-list .ck{color:#e6c17c}}
+  .check-list b{display:block}
+  .check-list span{color:var(--ink-2);font-size:.9rem}
+  details{border-bottom:1px solid var(--line)}
+  details:last-child{border-bottom:none}
+  summary{cursor:pointer;font-weight:800;font-size:.98rem;padding:15px 30px 15px 2px;position:relative;
+    list-style:none;min-height:44px;display:flex;align-items:center}
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:"+";position:absolute;right:6px;font-size:1.3rem;font-weight:600;color:var(--green);
+    transition:transform .2s}
+  details[open] summary::after{transform:rotate(45deg)}
+  details p{color:var(--ink-2);font-size:.94rem;padding:0 2px 16px}
+
+  /* ---------- CTA ---------- */
+  .cta{background:linear-gradient(150deg,#173e30,#092e20 70%);color:#f8f6f0;border-radius:28px;
+    padding:clamp(30px,6vw,54px);text-align:center;box-shadow:var(--shadow)}
+  .cta h2{font-size:clamp(1.6rem,4.4vw,2.4rem);font-weight:800;max-width:36rem;margin:0 auto 12px}
+  .cta p{color:#e8e2d2;max-width:34rem;margin:0 auto}
+  .cta .hero-ctas{justify-content:center}
+  .cta .sig{margin-top:24px;color:#d8cdb4;font-weight:700;font-size:.92rem}
+  footer{margin-top:34px;text-align:center;color:var(--ink-3);font-size:.85rem;line-height:1.6}
+  footer a{font-weight:700}
+
+  /* ---------- Responsive ---------- */
+  @media (max-width:900px){
+    .hero{grid-template-columns:minmax(0,1fr)}
+    .console-grid{grid-template-columns:minmax(0,1fr)}
+    .steps{grid-template-columns:1fr 1fr}
+    .split{grid-template-columns:1fr}
+  }
+  @media (max-width:640px){
+    .wrap{padding:12px 12px 34px}
+    .compare{grid-template-columns:1fr}
+    .dash-stats{grid-template-columns:1fr 1fr}
+    .chat{height:440px}
+    .tabs{width:100%}
+    .tab{flex:1;padding:10px 4px;font-size:.82rem;white-space:nowrap}
+    .controls{width:100%}
+    .ctl-btn{flex:1;justify-content:center}
+    .timer-num{font-size:2rem;min-width:4.6rem}
+    .timer-card .under{display:none}
+    .inbox .i-msg{white-space:normal}
+    .dash-filters{margin-left:0}
+    .night-clock .time{font-size:1.85rem}
+    .phone-head .ai-chip{display:none}
+  }
+  @media (max-width:460px){
+    .steps{grid-template-columns:1fr}
+    .lead-grid{grid-template-columns:1fr 1fr;gap:10px 14px}
+    .hero-stats{gap:8px 18px}
+  }
+
+  /* ---------- Triple D Holidays brand typography ---------- */
+  body{font-family:"Helvetica Neue",Helvetica,Arial,sans-serif}
+  h1,h2,h3,.pf-name,.d-title,.s-num,.hero-stats b,.avatar{
+    font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;
+    font-weight:600;letter-spacing:-.035em;line-height:1.05;color:inherit}
+  .hero h1{letter-spacing:-.045em;line-height:1.02}
+  .sec-head h2,.cta h2{letter-spacing:-.04em;line-height:1.06}
+  .prepared-for{align-items:center}
+  .brand-logo{width:150px;max-width:58vw;height:auto;display:block;
+    background:#f8f6f0;border:1px solid #ded8cc;border-radius:14px;padding:9px 14px}
+  .pf-label,.sec-num,.hero-tag,.tab,.ctl-btn,.filter-btn,.pill,
+  .lead-card h4,.lf-label,.n-head,.who,.status-pill,.ai-chip{
+    font-size:12px;font-weight:700;letter-spacing:.11em;text-transform:uppercase}
+  .sec-num{color:#a58648}
+  .btn{border-radius:100px;padding:16px 42px;font-size:12px;font-weight:700;
+    letter-spacing:.1em;text-transform:uppercase}
+  .btn-lime{background:#e5bd73;color:#103529}
+  .btn-lime:hover{background:#e6c17c}
+  .btn-teal{background:#103529;color:#fff}
+  .btn-teal:hover{background:#173e30}
+  .btn-email-cta{text-transform:none;letter-spacing:.02em;font-size:.95rem;padding:16px 30px}
+  .tab[aria-pressed="true"],.ctl-btn.primary{background:#103529;border-color:#103529;color:#fff}
+  .progress-fill{background:#a58648}
+  .hero h1 .hl,.pf-label,.compare-card.good .verdict{color:#e5bd73}
+  @media (max-width:640px){.btn{padding:15px 26px}.brand-logo{width:128px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- Hero -->
+  <header class="hero">
+    <div>
+      <p class="prepared-for"><img class="brand-logo" src="https://tripledholidays.com/brand/triple-d-holidays-logo-240.webp" alt="Triple D Holidays" width="150" loading="eager" onerror="this.style.display='none'" /><span class="pf-label">Prepared for</span><span class="pf-name">Triple D Holidays</span><span class="pf-place">Cape Town, South Africa</span></p>
+      <span class="hero-tag"><span class="dot" aria-hidden="true"></span> Live demo · takes about a minute</span>
+      <h1>It&rsquo;s <span class="hl">9:47pm</span>. A customer just messaged you.</h1>
+      <p class="sub">This demo is built around Triple D Holidays and your Mount Sierra units in Gardens. You&rsquo;re off for the night — watch the system reply in under 60 seconds, check availability with the supplier without guessing, explain the 35% deposit, and hold the booking — before the guest books somewhere else.</p>
+      <div class="hero-ctas">
+        <button class="btn btn-lime" id="hero-play" type="button">&#9654;&nbsp; Play the demo</button>
+        <a class="btn btn-ghost" href="#dashboard">See what you&rsquo;d see</a>
+      </div>
+      <div class="hero-stats">
+        <span><b>&lt; 60s</b> first reply</span>
+        <span><b>24/7</b> including after hours</span>
+        <span><b>Booked + logged</b> automatically</span>
+      </div>
+    </div>
+    <div class="night-card" aria-hidden="true">
+      <div class="night-clock">
+        <span class="time">9:47<span style="color:var(--lime)"> PM</span></span>
+        <span class="when">You&rsquo;re off.<br/>The system isn&rsquo;t.</span>
+      </div>
+      <div class="notif">
+        <div class="n-head"><span>New enquiry · Triple D</span><span>9:47 PM</span></div>
+        <div class="n-body">&ldquo;Hi, is the Mount Sierra 1-bedroom available 13&ndash;16 March for 2 guests?&rdquo;</div>
+      </div>
+      <div class="notif reply">
+        <div class="n-head"><span class="ok">Triple D system replied</span><span>42 seconds</span></div>
+        <div class="n-body">&ldquo;I&rsquo;m checking those dates with the supplier now — I&rsquo;ll confirm the exact rate, no guessing.&rdquo;</div>
+      </div>
+      <div class="notif booked">
+        <span class="tick">&#10003;</span>
+        <span>Supplier confirmed · booking held<small>35% deposit explained · CRM updated · Triple D notified</small></span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Live demo -->
+  <section id="demo" aria-labelledby="demo-heading">
+    <div class="sec-head">
+      <span class="sec-num">01 — The live demo</span>
+      <h2 id="demo-heading">One enquiry, handled end to end</h2>
+      <p>Pick the industry closest to yours and press play. On the left is what your customer sees; on the right is everything happening behind the scenes at the same moment. The first example is a Mount Sierra enquiry prepared for Triple D Holidays, including exactly how availability is checked across your suppliers; the other two show how the same system adapts.</p>
+    </div>
+
+    <div class="console">
+      <div class="console-bar">
+        <div class="tabs" role="group" aria-label="Choose an example industry">
+          <button class="tab" type="button" data-scenario="rental" aria-pressed="true">Triple D · Mount Sierra</button>
+          <button class="tab" type="button" data-scenario="estate" aria-pressed="false">Real estate</button>
+          <button class="tab" type="button" data-scenario="roofing" aria-pressed="false">Roofing</button>
+        </div>
+        <div class="controls">
+          <button class="ctl-btn primary" id="play-btn" type="button">&#9654;&nbsp; Play</button>
+          <button class="ctl-btn" id="replay-btn" type="button">&#8635;&nbsp; Replay</button>
+        </div>
+      </div>
+      <div class="progress-row">
+        <div class="progress-track" aria-hidden="true"><div class="progress-fill" id="progress-fill"></div></div>
+        <span class="progress-label" id="progress-label">Ready when you are</span>
+      </div>
+
+      <div class="console-grid">
+        <!-- Phone -->
+        <div class="phone">
+          <div class="phone-screen">
+            <div class="phone-head">
+              <span class="avatar" id="biz-avatar" aria-hidden="true">TD</span>
+              <span>
+                <span class="biz" id="biz-name">Triple D Holidays</span>
+                <span class="presence"><span class="dot" aria-hidden="true"></span> online — replies instantly</span>
+              </span>
+              <span class="ai-chip">AI ASSISTANT</span>
+            </div>
+            <div class="chat" id="chat" aria-label="Example customer conversation"></div>
+            <div class="phone-input" aria-hidden="true">
+              <span class="field">Demo conversation</span>
+              <span class="send">&#10148;</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Behind the scenes -->
+        <div aria-live="polite">
+          <div class="panel-head">
+            <h3>Behind the scenes</h3>
+            <span class="status-pill" id="status-pill">Waiting for an enquiry&hellip;</span>
+          </div>
+          <div class="timer-card">
+            <span class="timer-num"><span id="timer-num">—</span><small> sec</small></span>
+            <span>
+              <span class="t-label">Time to first reply</span><br/>
+              <span class="t-sub" id="timer-sub">Measured from the customer&rsquo;s first message</span>
+            </span>
+            <span class="under">Under 60s</span>
+          </div>
+          <div class="lead-card">
+            <h4 id="lead-card-title">Triple D Holidays — lead card, fills itself in</h4>
+            <div class="lead-grid" id="lead-grid"></div>
+          </div>
+          <ol class="events" id="events"></ol>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Comparison -->
+  <section aria-labelledby="compare-heading">
+    <div class="sec-head">
+      <span class="sec-num">02 — Why speed wins</span>
+      <h2 id="compare-heading">60 seconds vs. 60 minutes</h2>
+      <p>Most customers who wait an hour for a reply have already messaged the next business. The enquiry is the same — only the response time changes.</p>
+    </div>
+    <div class="compare">
+      <div class="compare-card bad">
+        <h3>Without the system</h3>
+        <p class="c-sub">You reply when you next check your phone.</p>
+        <ol class="tl">
+          <li><span class="tl-time">9:47</span><span class="tl-dot"></span><span class="tl-text"><b>Customer messages you</b>Ready to book, comparing options.</span></li>
+          <li><span class="tl-time">9:52</span><span class="tl-dot"></span><span class="tl-text"><b>Silence</b>They message two competitors.</span></li>
+          <li><span class="tl-time">10:47</span><span class="tl-dot"></span><span class="tl-text"><b>You reply</b>&ldquo;Hi, yes it&rsquo;s available&hellip;&rdquo;</span></li>
+          <li><span class="tl-time">10:49</span><span class="tl-dot"></span><span class="tl-text"><b>Too late</b>&ldquo;Thanks, we already booked elsewhere.&rdquo;</span></li>
+        </ol>
+        <p class="verdict">A ready-to-buy customer, lost to response time.</p>
+      </div>
+      <div class="compare-card good">
+        <h3>With the system</h3>
+        <p class="c-sub">The reply goes out before they think of anyone else.</p>
+        <ol class="tl">
+          <li><span class="tl-time">9:47</span><span class="tl-dot"></span><span class="tl-text"><b>Customer messages you</b>Ready to book, comparing options.</span></li>
+          <li><span class="tl-time">9:47</span><span class="tl-dot"></span><span class="tl-text"><b>Replied in 42 seconds</b>Dates and guests captured, supplier check sent.</span></li>
+          <li><span class="tl-time">9:48</span><span class="tl-dot"></span><span class="tl-text"><b>Supplier checked</b>Live feed where available, structured request where confirmation is personal.</span></li>
+          <li><span class="tl-time">10:07</span><span class="tl-dot"></span><span class="tl-text"><b>Confirmed and held</b>Exact rate quoted only after supplier confirmation, 35% deposit explained.</span></li>
+        </ol>
+        <p class="verdict">Same enquiry. Answered in 42 seconds, confirmed honestly, after hours.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Dashboard -->
+  <section id="dashboard" aria-labelledby="dash-heading">
+    <div class="sec-head">
+      <span class="sec-num">03 — Your side of it</span>
+      <h2 id="dash-heading">What you see in the morning</h2>
+      <p>Every conversation is logged in one place, so nothing lives only in a chat thread. Try the filters — this is an example inbox.</p>
+    </div>
+    <div class="dash">
+      <div class="dash-bar">
+        <span class="d-title">Triple D Holidays — Inbox</span>
+        <span class="d-note">Example data for Triple D Holidays</span>
+        <div class="dash-filters" role="group" aria-label="Filter example inbox">
+          <button class="filter-btn" type="button" data-filter="all" aria-pressed="true">All</button>
+          <button class="filter-btn" type="button" data-filter="booked" aria-pressed="false">Booked</button>
+          <button class="filter-btn" type="button" data-filter="human" aria-pressed="false">Needs you</button>
+        </div>
+      </div>
+      <div class="dash-stats">
+        <div class="stat"><div class="s-num">14</div><div class="s-label">Enquiries this week</div></div>
+        <div class="stat"><div class="s-num">9</div><div class="s-label">Booked automatically</div></div>
+        <div class="stat"><div class="s-num">41<span class="unit"> sec</span></div><div class="s-label">Average first reply</div></div>
+        <div class="stat"><div class="s-num">6</div><div class="s-label">Captured after hours</div></div>
+      </div>
+      <ul class="inbox" id="inbox">
+        <li data-status="booked">
+          <span class="i-avatar" aria-hidden="true">SM</span>
+          <span class="i-main"><span class="i-name">Sara M. — Mount Sierra 1-bed, 13&ndash;16 March</span><br/>
+          <span class="i-msg">Supplier confirmed, 35% deposit instructions sent</span></span>
+          <span class="i-side"><span class="i-time">9:50 PM</span><span class="pill booked">Booked</span></span>
+        </li>
+        <li data-status="booked">
+          <span class="i-avatar" aria-hidden="true">DO</span>
+          <span class="i-main"><span class="i-name">David O. — Mount Sierra 2-bed, 4 guests</span><br/>
+          <span class="i-msg">Supplier check sent, guest told when to expect confirmation</span></span>
+          <span class="i-side"><span class="i-time">8:15 PM</span><span class="pill booked">Booked</span></span>
+        </li>
+        <li data-status="qualified">
+          <span class="i-avatar" aria-hidden="true">AK</span>
+          <span class="i-main"><span class="i-name">Aisha K. — asked about a longer stay</span><br/>
+          <span class="i-msg">From-price shared as an example, exact rate awaiting supplier</span></span>
+          <span class="i-side"><span class="i-time">7:40 PM</span><span class="pill qualified">Qualified</span></span>
+        </li>
+        <li data-status="human">
+          <span class="i-avatar" aria-hidden="true">JT</span>
+          <span class="i-main"><span class="i-name">James T. — wants a group quote across suppliers</span><br/>
+          <span class="i-msg">Handed to you with a summary, no rate invented</span></span>
+          <span class="i-side"><span class="i-time">6:05 PM</span><span class="pill human">Needs you</span></span>
+        </li>
+        <li data-status="booked">
+          <span class="i-avatar" aria-hidden="true">LN</span>
+          <span class="i-main"><span class="i-name">Lena N. — check-in this Friday</span><br/>
+          <span class="i-msg">Deposit received, balance reminder and check-in details scheduled</span></span>
+          <span class="i-side"><span class="i-time">11:23 PM</span><span class="pill booked">Booked</span></span>
+        </li>
+      </ul>
+      <p class="inbox-empty" id="inbox-empty">Nothing here — everything is handled.</p>
+    </div>
+  </section>
+
+  <!-- How it works -->
+  <section aria-labelledby="how-heading">
+    <div class="sec-head">
+      <span class="sec-num">04 — How it works</span>
+      <h2 id="how-heading">Set up around how you already work</h2>
+      <p>No new app for your customers, and no change to how you run bookings. The system is mapped to your prices, your calendar, and your rules.</p>
+    </div>
+    <div class="steps">
+      <div class="step">
+        <span class="step-num">01</span>
+        <h3>Connects to your inbox</h3>
+        <p>It answers on the channels customers already use — WhatsApp, your website chat, or both.</p>
+      </div>
+      <div class="step">
+        <span class="step-num">02</span>
+        <h3>Checks before it quotes</h3>
+        <p>Where a supplier gives a live calendar or channel-manager feed, it checks live availability and rates first. Where confirmation is personal, it asks the supplier — it never invents availability.</p>
+      </div>
+      <div class="step">
+        <span class="step-num">03</span>
+        <h3>Qualifies, then holds</h3>
+        <p>It collects dates, guests, and unit, follows up if a supplier is slow, then explains the 35% deposit and 65% balance due 45 days before check-in and holds the booking.</p>
+      </div>
+      <div class="step">
+        <span class="step-num">04</span>
+        <h3>Logs it and notifies you</h3>
+        <p>Every lead lands in your CRM with a summary. You step in only when a human is actually needed.</p>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- Supplier availability -->
+  <section aria-labelledby="supplier-heading">
+    <div class="sec-head">
+      <span class="sec-num">05 — Your question, answered</span>
+      <h2 id="supplier-heading">How does it check live availability and pricing across multiple suppliers?</h2>
+      <p>Honestly, and in two different ways — because not every supplier works the same way. The rule never changes: <b>no guest is ever quoted availability or a final price that hasn&rsquo;t been confirmed.</b></p>
+    </div>
+    <div class="split">
+      <div class="card">
+        <h3>Path 1 — Supplier has a live feed</h3>
+        <ul class="check-list">
+          <li><span class="ck">&#10003;</span><span><b>Live calendar / channel manager / PMS</b><span>Where a supplier provides a live calendar, channel-manager, or property-management feed, the system checks live availability and the current rate for the guest&rsquo;s exact dates before it replies with a price.</span></span></li>
+          <li><span class="ck">&#10003;</span><span><b>Quoted from the feed, not from memory</b><span>The guest gets the rate the feed returns for those dates — and if the unit is unavailable, it can offer the closest alternative instead of a dead end.</span></span></li>
+          <li><span class="ck">&#10003;</span><span><b>Booking held against the calendar</b><span>Once the guest accepts, the hold and deposit step are recorded so the same nights aren&rsquo;t promised twice.</span></span></li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Path 2 — Supplier confirms personally</h3>
+        <ul class="check-list">
+          <li><span class="ck">&#10003;</span><span><b>Like Mount Sierra today</b><span>Your site says current availability and rates are confirmed personally when a guest enquires — so the system does not pretend otherwise, and never invents availability.</span></span></li>
+          <li><span class="ck">&#10003;</span><span><b>Instant structured supplier request</b><span>The guest is answered in under 60 seconds, and the supplier immediately receives a clear request: unit, dates, guests, and what confirmation is needed.</span></span></li>
+          <li><span class="ck">&#10003;</span><span><b>Guest kept informed, supplier chased</b><span>The guest is told it&rsquo;s being checked and when they&rsquo;ll hear back. If the supplier is slow, the system follows up automatically — the enquiry never sits forgotten.</span></span></li>
+          <li><span class="ck">&#10003;</span><span><b>Only then: price, deposit, hold</b><span>Once the supplier confirms, the guest gets the exact rate, the 35% deposit / 65% balance terms (balance due 45 days before check-in), and the booking is held.</span></span></li>
+        </ul>
+      </div>
+    </div>
+    <p style="color:var(--ink-2);margin-top:16px;font-size:.94rem">Prices on this page are example &ldquo;from&rdquo; prices from your Mount Sierra listing — 1-bedroom from R1,603/night, 2-bedroom from R2,576/night — shown to illustrate the conversation, never as confirmed live rates. Your real system would quote only supplier-confirmed rates.</p>
+  </section>
+
+  <!-- Handles + FAQ -->
+  <section aria-labelledby="faq-heading">
+    <div class="sec-head">
+      <span class="sec-num">06 — In your control</span>
+      <h2 id="faq-heading">Helpful, with clear limits</h2>
+    </div>
+    <div class="split">
+      <div class="card">
+        <h3>What it handles for you</h3>
+        <ul class="check-list">
+          <li><span class="ck">&#10003;</span><span><b>Availability and pricing questions</b><span>Answered instantly, day or night — checked against a live supplier feed where one exists, or confirmed personally with the supplier where it doesn&rsquo;t.</span></span></li>
+          <li><span class="ck">&#10003;</span><span><b>Qualifying before it reaches you</b><span>Dates, budget, group size, financing — whatever matters in your business.</span></span></li>
+          <li><span class="ck">&#10003;</span><span><b>Bookings held, deposits explained</b><span>35% deposit and 65% balance due 45 days before check-in, explained clearly before the guest commits.</span></span></li>
+          <li><span class="ck">&#10003;</span><span><b>Follow-up that doesn&rsquo;t slip</b><span>Payment links, directions, documents — sent at the right moment.</span></span></li>
+          <li><span class="ck">&#10003;</span><span><b>A clean record of everything</b><span>Each lead logged with the full conversation, ready for your CRM.</span></span></li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Questions owners ask</h3>
+        <details>
+          <summary>How does it check live availability and pricing across multiple suppliers?</summary>
+          <p>Two paths. Where a supplier provides a live calendar, channel-manager, or PMS feed, the system checks live availability and rates for the exact dates before quoting. Where a supplier confirms personally — as your Mount Sierra page describes — it never invents availability: it answers the guest in under 60 seconds, sends the supplier a structured availability and pricing request, tells the guest when they&rsquo;ll hear back, follows up automatically if the supplier is slow, and only confirms the price, deposit terms, and hold once the supplier replies.</p>
+        </details>
+        <details>
+          <summary>What if a customer asks something unusual?</summary>
+          <p>The system only answers from information you&rsquo;ve approved. Anything outside that — a complaint, a custom quote, a negotiation — is handed to you with a summary of the conversation so far, and the customer is told you&rsquo;ll follow up.</p>
+        </details>
+        <details>
+          <summary>Can I take over a conversation myself?</summary>
+          <p>Any time. Jump into the chat and the system steps back. You can also set hours where it only collects details instead of booking, if you prefer to confirm things personally.</p>
+        </details>
+        <details>
+          <summary>Does it work with my current calendar and CRM?</summary>
+          <p>That&rsquo;s part of the setup: it&rsquo;s mapped around the tools you already use, so bookings and leads land where your team already looks. If you don&rsquo;t have a CRM yet, the inbox view above is your starting point.</p>
+        </details>
+        <details>
+          <summary>What does setup involve on my side?</summary>
+          <p>A short conversation about your prices, availability, and the questions customers ask most. From there it&rsquo;s built and tested with example enquiries like the ones on this page before it ever speaks to a real customer.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section aria-labelledby="cta-heading">
+    <div class="cta">
+      <h2 id="cta-heading">Want this mapped around how Triple D Holidays already works?</h2>
+      <p>Tell me which of your suppliers have live calendars and which confirm personally, and I&rsquo;ll map exactly how the system would check each one before replying to your next evening guest.</p>
+      <div class="hero-ctas">
+        <a class="btn btn-lime btn-email-cta" href="mailto:georgekoncept@gmail.com?subject=Map%20the%20AI%20reply%20system%20for%20Triple%20D%20Holidays">Email George · georgekoncept@gmail.com</a>
+        <button class="btn btn-ghost" id="cta-replay" type="button">&#8635;&nbsp; Watch the demo again</button>
+      </div>
+      <p class="sig">Already chatting with George on WhatsApp? Just reply <b>&ldquo;map&rdquo;</b> there.<br/>— George</p>
+    </div>
+  </section>
+
+  <footer>
+    Prepared for Triple D Holidays, Cape Town, with an example Mount Sierra conversation and example inbox data. Prices shown are example &ldquo;from&rdquo; prices (1-bedroom from R1,603/night, 2-bedroom from R2,576/night), not confirmed live rates.<br/>
+    Your system would quote only supplier-confirmed availability and rates.
+  </footer>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  var SCENARIOS = {
+    rental: {
+      business: "Triple D Holidays", initials: "TD", replySeconds: 42,
+      steps: [
+        {who:"customer", time:"9:47 PM", text:"Hi, is the Mount Sierra 1-bedroom in Gardens available 13–16 March for 2 guests? I saw it from R1,603 a night."},
+        {who:"system", time:"9:47 PM", tag:"AI assistant · replied in 42s", text:"Hi, thanks for messaging Triple D Holidays. I can check that for you right away. Mount Sierra availability and rates are confirmed personally with the supplier, so I won't guess — I'm sending them a structured check for the 1-bedroom, 13–16 March, 2 guests now. Is parking needed, and is 13 March a firm check-in date?"},
+        {who:"customer", time:"9:48 PM", text:"Yes, firm dates. Parking if possible, please."},
+        {who:"system", time:"9:48 PM", text:"Perfect, request sent to the supplier with your dates, guests, and parking request. The from-price is R1,603 per night as an example — your exact rate is confirmed by the supplier, and I'll message you here as soon as they reply, tonight or first thing in the morning. If they're slow, I'll follow up automatically so your enquiry doesn't sit waiting."},
+        {who:"system", time:"10:07 PM", tag:"AI assistant · supplier confirmed", text:"Good news — the supplier has confirmed the Mount Sierra 1-bedroom for 13–16 March, 2 guests, parking included (example). Using the example from-price of R1,603 per night, that's R4,809 for 3 nights. Terms: 35% deposit to secure it (about R1,683 on this example), and the 65% balance is due 45 days before check-in. Shall I hold it for you while you pay the deposit?"},
+        {who:"customer", time:"10:09 PM", text:"Yes please, hold it."},
+        {who:"system", time:"10:09 PM", text:"Done — held in your name pending the 35% deposit. I've sent the deposit instructions here. Once it's paid, your booking is secured, and I'll remind you before the 65% balance is due 45 days before check-in, then send check-in details closer to 13 March."},
+        {who:"customer", time:"10:10 PM", text:"That's perfect, thank you."},
+        {who:"system", time:"10:10 PM", text:"You're welcome. Message here any time if your plans change — we'll take care of the rest. Enjoy Cape Town!"}
+      ],
+      lead: [
+        {label:"Enquiry", value:"Mount Sierra 1-bed · Gardens", at:0},
+        {label:"Guests & dates", value:"2 guests · 13–16 March · 3 nights", at:2},
+        {label:"Example value", value:"From R1,603/night · ±R4,809", at:4},
+        {label:"Status", value:"Supplier confirmed — held, 35% deposit due", at:6}
+      ],
+      events: [
+        {title:"Enquiry received", detail:"Evening enquiry, straight into the Triple D inbox", time:"9:47 PM", at:0},
+        {title:"First reply sent", detail:"Answered in 42 seconds, no availability guessed", time:"9:47 PM", at:1},
+        {title:"Supplier check sent", detail:"Structured request: unit, dates, guests, parking", time:"9:48 PM", at:3},
+        {title:"Follow-up guard on", detail:"Supplier chased automatically if slow to confirm", time:"9:48 PM", at:3},
+        {title:"Supplier confirmed", detail:"Exact rate quoted only after confirmation", time:"10:07 PM", at:4},
+        {title:"Deposit explained, booking held", detail:"35% deposit, 65% balance 45 days before check-in", time:"10:09 PM", at:6},
+        {title:"Logged in CRM", detail:"Lead, dates, supplier, and terms recorded", time:"10:09 PM", at:6},
+        {title:"Triple D team notified", detail:"One summary — no action needed tonight", time:"10:10 PM", at:8}
+      ]
+    },
+    estate: {
+      business: "Harbor & Co. Estate Agents", initials: "H&", replySeconds: 44,
+      steps: [
+        {who:"customer", time:"9:47 PM", text:"Hi, I saw the 3-bed in Claremont. Is it still available to view this weekend?"},
+        {who:"system", time:"9:47 PM", tag:"AI assistant · replied in 44s", text:"Hello, thanks for messaging Harbor & Co. Yes, it's available. I have viewing slots Saturday 11:00 AM or 2:30 PM — which suits you better?"},
+        {who:"customer", time:"9:48 PM", text:"Saturday 11 works. It's listed at R2.85M, right?"},
+        {who:"system", time:"9:48 PM", text:"That's right, R2.85M. Quick check so the agent brings the right details: are you buying to live in, and have you arranged financing or a pre-approval?"},
+        {who:"customer", time:"9:49 PM", text:"To live in. Pre-approved already."},
+        {who:"system", time:"9:50 PM", text:"Perfect — you're booked for Saturday 11:00 AM. I've sent the location pin and the agent's name here, and a reminder will come Saturday morning. Anything you'd like the agent to prepare?"},
+        {who:"customer", time:"9:50 PM", text:"Floor plan would be great."},
+        {who:"system", time:"9:51 PM", text:"Sent. See you Saturday at 11:00 AM."}
+      ],
+      lead: [
+        {label:"Enquiry", value:"3-bed · Claremont", at:0},
+        {label:"Viewing", value:"Saturday · 11:00 AM", at:2},
+        {label:"Budget", value:"R2.85M · pre-approved", at:4},
+        {label:"Status", value:"Viewing booked", at:5}
+      ],
+      events: [
+        {title:"Enquiry received", detail:"After hours, straight into your inbox", time:"9:47 PM", at:0},
+        {title:"First reply sent", detail:"Viewing slots offered in 44 seconds", time:"9:47 PM", at:1},
+        {title:"Lead qualified", detail:"Owner-occupier, financing pre-approved", time:"9:49 PM", at:4},
+        {title:"Viewing booked", detail:"Saturday 11:00 AM, location pin sent", time:"9:50 PM", at:5},
+        {title:"Logged in CRM", detail:"Buyer profile and viewing recorded", time:"9:50 PM", at:5},
+        {title:"You get notified", detail:"Agent briefed before Saturday", time:"9:51 PM", at:7}
+      ]
+    },
+    roofing: {
+      business: "Summit Roofing Co.", initials: "SR", replySeconds: 31,
+      steps: [
+        {who:"customer", time:"9:47 PM", text:"Hi, we've got a leak coming through the kitchen ceiling. Can someone take a look this week?"},
+        {who:"system", time:"9:47 PM", tag:"AI assistant · replied in 31s", text:"Hi, thanks for messaging Summit Roofing. Sorry to hear that — yes, we can. Is the leak active right now, and which area are you in?"},
+        {who:"customer", time:"9:48 PM", text:"It's dripping when it rains. We're in Constantia. Single-storey house."},
+        {who:"system", time:"9:48 PM", text:"Thanks. I can book a free roof inspection tomorrow at 10:00 AM or 1:00 PM. The inspector will check the leak source and quote on the spot. Which time works?"},
+        {who:"customer", time:"9:49 PM", text:"Tomorrow 10 AM please."},
+        {who:"system", time:"9:49 PM", text:"Booked for tomorrow 10:00 AM. I've sent a confirmation here — if you can, reply with a photo of the ceiling stain so the inspector arrives prepared."},
+        {who:"customer", time:"9:50 PM", text:"Will do, thanks."},
+        {who:"system", time:"9:50 PM", text:"Great, see you tomorrow at 10:00 AM. If the dripping gets worse tonight, message here and we'll prioritise you."}
+      ],
+      lead: [
+        {label:"Enquiry", value:"Kitchen ceiling leak", at:0},
+        {label:"Property", value:"Constantia · single-storey", at:2},
+        {label:"Visit", value:"Tomorrow · 10:00 AM", at:4},
+        {label:"Status", value:"Inspection booked", at:5}
+      ],
+      events: [
+        {title:"Enquiry received", detail:"After hours, straight into your inbox", time:"9:47 PM", at:0},
+        {title:"First reply sent", detail:"Urgency and area checked in 31 seconds", time:"9:47 PM", at:1},
+        {title:"Lead qualified", detail:"Active leak, in your service area", time:"9:48 PM", at:2},
+        {title:"Inspection booked", detail:"Tomorrow 10:00 AM, confirmation sent", time:"9:49 PM", at:5},
+        {title:"Logged in CRM", detail:"Job, address area, and photos recorded", time:"9:49 PM", at:5},
+        {title:"You get notified", detail:"Tomorrow's first job, already on the board", time:"9:50 PM", at:7}
+      ]
+    }
+  };
+
+  var chat = document.getElementById("chat");
+  var bizName = document.getElementById("biz-name");
+  var bizAvatar = document.getElementById("biz-avatar");
+  var leadGrid = document.getElementById("lead-grid");
+  var leadCardTitle = document.getElementById("lead-card-title");
+  var eventsEl = document.getElementById("events");
+  var statusPill = document.getElementById("status-pill");
+  var timerNum = document.getElementById("timer-num");
+  var timerSub = document.getElementById("timer-sub");
+  var playBtn = document.getElementById("play-btn");
+  var replayBtn = document.getElementById("replay-btn");
+  var progressFill = document.getElementById("progress-fill");
+  var progressLabel = document.getElementById("progress-label");
+  var tabs = Array.prototype.slice.call(document.querySelectorAll(".tab"));
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  var currentKey = "rental";
+  var shown = 0;          // messages currently on screen
+  var playing = false;
+  var finished = false;
+  var token = 0;          // invalidates pending timers on pause/reset
+  var timerAnim = null;
+
+  function scenario(){ return SCENARIOS[currentKey]; }
+
+  function el(tag, cls, text){
+    var n = document.createElement(tag);
+    if(cls) n.className = cls;
+    if(text != null) n.textContent = text;
+    return n;
+  }
+
+  function renderPanel(){
+    var sc = scenario();
+    leadCardTitle.textContent = sc.business + " — lead card, fills itself in";
+    leadGrid.innerHTML = "";
+    sc.lead.forEach(function(f){
+      var wrap = el("div", "lead-field");
+      wrap.appendChild(el("div", "lf-label", f.label));
+      wrap.appendChild(el("div", "lf-value", "Listening…"));
+      leadGrid.appendChild(wrap);
+    });
+    eventsEl.innerHTML = "";
+    sc.events.forEach(function(ev){
+      var li = el("li", "event");
+      li.appendChild(el("span", "e-dot", "✓"));
+      var body = el("span");
+      body.appendChild(el("span", "e-title", ev.title));
+      body.appendChild(document.createElement("br"));
+      body.appendChild(el("span", "e-detail", ev.detail));
+      li.appendChild(body);
+      li.appendChild(el("span", "e-time", ev.time));
+      eventsEl.appendChild(li);
+    });
+  }
+
+  function reset(){
+    token++;
+    playing = false;
+    finished = false;
+    shown = 0;
+    if(timerAnim) cancelAnimationFrame(timerAnim);
+    var sc = scenario();
+    bizName.textContent = sc.business;
+    bizAvatar.textContent = sc.initials;
+    chat.innerHTML = "";
+    chat.appendChild(el("div", "chat-date", "Tonight · 9:47 PM"));
+    chat.appendChild(el("div", "chat-empty", "Press play and watch a 9:47pm enquiry get handled."));
+    renderPanel();
+    timerNum.textContent = "—";
+    timerSub.textContent = "Measured from the customer's first message";
+    statusPill.textContent = "Waiting for an enquiry…";
+    statusPill.classList.remove("live");
+    progressFill.style.width = "0%";
+    progressLabel.textContent = "Ready when you are";
+    playBtn.innerHTML = "▶&nbsp; Play";
+  }
+
+  function updatePanel(){
+    var sc = scenario();
+    var last = shown - 1;
+    Array.prototype.forEach.call(leadGrid.children, function(node, i){
+      var f = sc.lead[i];
+      var val = node.querySelector(".lf-value");
+      if(last >= f.at){ node.classList.add("filled"); val.textContent = f.value; }
+      else { node.classList.remove("filled"); val.textContent = "Listening…"; }
+    });
+    Array.prototype.forEach.call(eventsEl.children, function(node, i){
+      node.classList.toggle("done", last >= sc.events[i].at);
+    });
+    var pct = Math.round((shown / sc.steps.length) * 100);
+    progressFill.style.width = pct + "%";
+    progressLabel.textContent = shown === 0 ? "Ready when you are"
+      : "Message " + shown + " of " + sc.steps.length;
+    if(finished){
+      statusPill.textContent = "✓ Booked & logged";
+      statusPill.classList.add("live");
+    } else if(shown > 0){
+      statusPill.textContent = "● Handling live…";
+      statusPill.classList.add("live");
+    }
+  }
+
+  function animateTimer(target){
+    if(reduced){ timerNum.textContent = target; return; }
+    var start = null, dur = 950;
+    function frame(ts){
+      if(!start) start = ts;
+      var p = Math.min((ts - start) / dur, 1);
+      timerNum.textContent = Math.round(target * (1 - Math.pow(1 - p, 3)));
+      if(p < 1) timerAnim = requestAnimationFrame(frame);
+    }
+    timerAnim = requestAnimationFrame(frame);
+  }
+
+  function scrollChat(){
+    chat.scrollTo({top: chat.scrollHeight, behavior: reduced ? "auto" : "smooth"});
+  }
+
+  function appendBubble(step){
+    var empty = chat.querySelector(".chat-empty");
+    if(empty) empty.remove();
+    var b = el("div", "bubble " + step.who);
+    if(step.tag) b.appendChild(el("span", "who", step.tag));
+    b.appendChild(document.createTextNode(step.text));
+    var meta = el("span", "meta", step.time);
+    if(step.who === "system"){
+      var ticks = el("span", "ticks", "✓✓");
+      meta.appendChild(ticks);
+    }
+    b.appendChild(meta);
+    chat.appendChild(b);
+    scrollChat();
+  }
+
+  function showNext(myToken){
+    if(myToken !== token || !playing) return;
+    var sc = scenario();
+    if(shown >= sc.steps.length){
+      playing = false;
+      finished = true;
+      playBtn.innerHTML = "↻&nbsp; Watch again";
+      updatePanel();
+      return;
+    }
+    var step = sc.steps[shown];
+    var reveal = function(){
+      if(myToken !== token || !playing) return;
+      appendBubble(step);
+      shown++;
+      if(shown === 2){ // first system reply just landed
+        animateTimer(sc.replySeconds);
+        timerSub.textContent = "Customer answered before they'd think of a competitor";
+      }
+      updatePanel();
+      var readTime = step.who === "system" ? 2100 : 1500;
+      setTimeout(function(){ showNext(myToken); }, reduced ? 60 : readTime);
+    };
+    if(step.who === "system" && !reduced){
+      var typing = el("div", "typing");
+      typing.setAttribute("aria-hidden", "true");
+      typing.appendChild(el("span")); typing.appendChild(el("span")); typing.appendChild(el("span"));
+      var empty = chat.querySelector(".chat-empty");
+      if(empty) empty.remove();
+      chat.appendChild(typing);
+      scrollChat();
+      setTimeout(function(){
+        typing.remove();
+        reveal();
+      }, 850);
+    } else {
+      setTimeout(reveal, reduced ? 30 : 420);
+    }
+  }
+
+  function play(){
+    if(finished){ reset(); }
+    if(playing) return;
+    playing = true;
+    playBtn.innerHTML = "❚❚&nbsp; Pause";
+    token++;
+    showNext(token);
+  }
+  function pause(){
+    playing = false;
+    token++;
+    var typing = chat.querySelector(".typing");
+    if(typing) typing.remove();
+    playBtn.innerHTML = "▶&nbsp; Play";
+  }
+
+  playBtn.addEventListener("click", function(){
+    if(playing) pause(); else play();
+  });
+  replayBtn.addEventListener("click", function(){
+    reset();
+    play();
+  });
+
+  tabs.forEach(function(tab){
+    tab.addEventListener("click", function(){
+      if(tab.dataset.scenario === currentKey) return;
+      currentKey = tab.dataset.scenario;
+      tabs.forEach(function(t){ t.setAttribute("aria-pressed", t === tab ? "true" : "false"); });
+      reset();
+      play();
+    });
+  });
+
+  function goToDemoAndPlay(){
+    document.getElementById("demo").scrollIntoView({behavior: reduced ? "auto" : "smooth", block: "start"});
+    if(finished) reset();
+    setTimeout(play, reduced ? 0 : 450);
+  }
+  document.getElementById("hero-play").addEventListener("click", goToDemoAndPlay);
+  document.getElementById("cta-replay").addEventListener("click", function(){
+    reset();
+    goToDemoAndPlay();
+  });
+
+  /* Autoplay once when the demo scrolls into view */
+  var demoSection = document.getElementById("demo");
+  if("IntersectionObserver" in window && !reduced){
+    var observer = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if(entry.isIntersecting && shown === 0 && !playing){
+          play();
+          observer.disconnect();
+        }
+      });
+    }, {threshold: 0.3});
+    observer.observe(demoSection);
+  }
+
+  /* Dashboard filters */
+  var filterBtns = Array.prototype.slice.call(document.querySelectorAll(".filter-btn"));
+  var inboxItems = Array.prototype.slice.call(document.querySelectorAll("#inbox li"));
+  var inboxEmpty = document.getElementById("inbox-empty");
+  filterBtns.forEach(function(btn){
+    btn.addEventListener("click", function(){
+      filterBtns.forEach(function(b){ b.setAttribute("aria-pressed", b === btn ? "true" : "false"); });
+      var f = btn.dataset.filter;
+      var visible = 0;
+      inboxItems.forEach(function(item){
+        var show = f === "all" || item.dataset.status === f;
+        item.style.display = show ? "" : "none";
+        if(show) visible++;
+      });
+      inboxEmpty.style.display = visible === 0 ? "block" : "none";
+    });
+  });
+
+  reset();
+})();
+</script>
+</body>
+</html>
