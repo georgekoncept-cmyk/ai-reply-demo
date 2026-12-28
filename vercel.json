@@ -3,6 +3,10 @@
     {
       "source": "/george-ade-signature.png",
       "destination": "https://george-ade-signature.vercel.app/george-ade-signature.png"
+    },
+    {
+      "source": "/tifeh-signature.png",
+      "destination": "/api/tifeh-signature"
     }
   ]
 }
