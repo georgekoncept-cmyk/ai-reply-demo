@@ -1,0 +1,144 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Zarah Café & Bakehouse — Kano</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Georgia,'Times New Roman',serif;color:#3b2230;background:#fff8f6}button{font:inherit;cursor:pointer}
+header{position:sticky;top:0;z-index:50;background:rgba(255,248,246,.96);backdrop-filter:blur(8px);border-bottom:1px solid #f3d7de;padding:14px 5vw;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.logo{font-size:26px;font-weight:700;color:#8e2a4e}.logo span{color:#2a6f8e}nav{display:flex;gap:6px;flex-wrap:wrap;margin-left:auto}nav button{background:none;border:0;padding:9px 14px;border-radius:999px;color:#5a3444}nav button.on{background:#8e2a4e;color:#fff}
+.cartbtn{background:#2a6f8e;color:#fff;border:0;border-radius:999px;padding:10px 16px}
+.page{display:none}.page.on{display:block}
+.hero{padding:70px 5vw;background:linear-gradient(120deg,#fde8ee,#e8f3f8);display:grid;grid-template-columns:1.2fr .8fr;gap:40px;align-items:center}
+.eyebrow{letter-spacing:.25em;text-transform:uppercase;color:#2a6f8e;font-family:Arial,sans-serif;font-size:12px;font-weight:700}
+h1{font-size:clamp(42px,6vw,72px);line-height:1.02;margin:14px 0;color:#6d1f3d}h2{font-size:clamp(30px,4vw,44px);color:#6d1f3d;margin:0 0 10px}
+p{font-family:Arial,sans-serif;line-height:1.65;color:#5f4452}.cta{background:#8e2a4e;color:#fff;border:0;border-radius:999px;padding:15px 26px;font-family:Arial,sans-serif;font-weight:700}.cta2{background:#fff;color:#8e2a4e;border:2px solid #8e2a4e;border-radius:999px;padding:13px 24px;font-family:Arial,sans-serif;font-weight:700}
+.heroCard{background:#fff;border-radius:28px;padding:28px;box-shadow:0 20px 50px rgba(142,42,78,.15);text-align:center}.big{font-size:90px}.heroCard b{color:#8e2a4e}
+section{padding:55px 5vw}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;margin-top:24px}
+.card{background:#fff;border:1px solid #f0d5dd;border-radius:20px;padding:22px;box-shadow:0 8px 24px rgba(0,0,0,.04)}.card .icon{font-size:42px}.card h3{margin:10px 0 6px;color:#6d1f3d}.price{font-family:Arial,sans-serif;font-weight:800;color:#2a6f8e}.add{margin-top:12px;background:#fde8ee;color:#8e2a4e;border:0;border-radius:999px;padding:10px 16px;font-family:Arial,sans-serif;font-weight:700}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0}.filters button{border:1px solid #e5b8c6;background:#fff;border-radius:999px;padding:9px 16px;font-family:Arial,sans-serif}.filters button.on{background:#2a6f8e;color:#fff;border-color:#2a6f8e}
+.note{font-family:Arial,sans-serif;font-size:13px;color:#8a6a76}
+.drawer{position:fixed;right:0;top:0;height:100%;width:min(400px,92vw);background:#fff;z-index:80;box-shadow:-10px 0 40px rgba(0,0,0,.18);transform:translateX(105%);transition:.3s;padding:24px;overflow:auto}.drawer.on{transform:none}
+.line{display:flex;justify-content:space-between;gap:10px;font-family:Arial,sans-serif;padding:10px 0;border-bottom:1px solid #f3e2e8}
+input,select,textarea{width:100%;padding:13px;border:1px solid #e5c3cf;border-radius:12px;margin:7px 0 14px;font-family:Arial,sans-serif}
+.wa{display:block;text-align:center;background:#1faa59;color:#fff;text-decoration:none;border-radius:999px;padding:15px;font-family:Arial,sans-serif;font-weight:800;margin-top:12px}
+.chatbtn{position:fixed;right:20px;bottom:20px;z-index:90;background:#8e2a4e;color:#fff;border:0;border-radius:999px;padding:15px 20px;font-family:Arial,sans-serif;font-weight:800;box-shadow:0 10px 30px rgba(0,0,0,.2)}
+.chat{position:fixed;right:20px;bottom:82px;width:min(360px,92vw);height:470px;background:#fff;border-radius:22px;box-shadow:0 20px 60px rgba(0,0,0,.25);z-index:91;display:none;flex-direction:column;overflow:hidden}.chat.on{display:flex}
+.chathead{background:#8e2a4e;color:#fff;padding:16px;font-family:Arial,sans-serif;font-weight:800}.msgs{flex:1;overflow:auto;padding:14px;background:#fff8f6}.msg{font-family:Arial,sans-serif;font-size:14px;line-height:1.5;padding:10px 13px;border-radius:16px;margin:8px 0;max-width:88%}.bot{background:#fde8ee}.me{background:#dceef5;margin-left:auto}
+.quick{display:flex;gap:6px;flex-wrap:wrap;padding:10px}.quick button{border:1px solid #e5b8c6;background:#fff;border-radius:999px;padding:7px 11px;font-family:Arial,sans-serif;font-size:13px}
+.chatform{display:flex;gap:8px;padding:10px;border-top:1px solid #eee}.chatform input{margin:0}.chatform button{background:#2a6f8e;color:#fff;border:0;border-radius:12px;padding:0 16px}
+footer{background:#3b2230;color:#f7e6ec;padding:38px 5vw;font-family:Arial,sans-serif}footer a{color:#ffd3df}
+@media(max-width:760px){.hero{grid-template-columns:1fr;padding-top:45px}nav{order:3;width:100%;overflow-x:auto;flex-wrap:nowrap}header{gap:8px}.logo{font-size:21px}}
+</style></head><body>
+<header><div class="logo">Zarah <span>Café</span> & Bakehouse</div>
+<nav id="nav"></nav><button class="cartbtn" onclick="toggleCart(true)">Cart (<span id="count">0</span>)</button></header>
+
+<main>
+<div class="page on" id="p-Home">
+ <div class="hero"><div><div class="eyebrow">Kano • Café • Bakehouse • Gelato</div>
+ <h1>Love in every bite.</h1><p>Fresh doughnuts, coffee, breakfast, pasta, rice bowls, pizza, gelato and celebration cakes at No. 1 Kashim Ibrahim Road, GRA, Kano. Open daily 8am to 10pm.</p>
+ <button class="cta" onclick="show('Menu')">See Menu</button> <button class="cta2" onclick="show('Order')">Order Now</button></div>
+ <div class="heroCard"><div class="big">🍩</div><h2>Zarah Doughnuts</h2><p>Filled doughnuts, croissant burgers, waffle and gelato, plus DIY doughnut glazing experiences.</p><b>Order on WhatsApp, pickup or walk in</b></div></div>
+ <section><h2>Customer favourites</h2><p>Demo prices shown for this website preview. Final menu prices confirmed by Zarah Café.</p><div class="grid" id="fav"></div></section>
+ <section style="background:#e8f3f8"><h2>The Zarah experience</h2><div class="grid">
+ <div class="card"><div class="icon">🎨</div><h3>DIY Doughnut Glazing</h3><p>Glaze and decorate your own doughnuts with friends and family.</p><span class="price">₦20,000 per person</span></div>
+ <div class="card"><div class="icon">🎂</div><h3>Decorate Your Own Cake</h3><p>A hands on cake decorating experience in the café.</p><span class="price">₦35,000 per person</span></div>
+ <div class="card"><div class="icon">🎉</div><h3>Private Bookings</h3><p>Space use for birthdays, group dining and private celebrations.</p><span class="price">Ask on WhatsApp</span></div>
+ </div></section>
+</div>
+
+<div class="page" id="p-Menu"><section><h2>Menu</h2><p>Coffee, matcha, boba, breakfast, pasta, rice, grill, pizza, bakehouse and gelato. Demo prices for preview, confirmed on order.</p>
+<div class="filters" id="filters"></div><div class="grid" id="menu"></div></section></div>
+
+<div class="page" id="p-Order"><section><h2>Order</h2><p>Add items from the menu, review your cart, then send the order to Zarah Café on WhatsApp. Demo checkout below shows how online payment would work.</p>
+<div class="grid"><div class="card"><h3>1. Choose items</h3><p>Browse the full menu and add what you love.</p><button class="add" onclick="show('Menu')">Browse Menu</button></div>
+<div class="card"><h3>2. Review cart</h3><p>Check quantities and total before sending.</p><button class="add" onclick="toggleCart(true)">Open Cart</button></div>
+<div class="card"><h3>3. Send on WhatsApp</h3><p>Your order arrives ready for the team to confirm.</p><a class="wa" id="waOrder" target="_blank" href="https://wa.me/2347087661566">WhatsApp Zarah Café</a></div></div>
+<section style="padding:35px 0 0"><h2>Demo checkout</h2><div class="card" style="max-width:560px">
+<label>Your name</label><input id="custName" placeholder="Full name"><label>Phone</label><input id="custPhone" placeholder="0800 000 0000">
+<label>Pickup or delivery</label><select id="fulfil"><option>Pickup</option><option>Delivery in Kano</option></select>
+<label>Note</label><textarea id="note" placeholder="Less sugar, birthday message, delivery address"></textarea>
+<button class="cta" onclick="checkout()">Pay Demo Total <span id="payTotal">₦0</span></button><p class="note" id="payMsg">Demo checkout only. No real payment is taken on this preview.</p></div></section>
+</section></div>
+
+<div class="page" id="p-About"><section><h2>About Zarah Café</h2><p>Zarah Café & Bakehouse, home of Zarahdoughnuts, brings café, bakehouse and gelato together in GRA, Kano. From morning coffee and signature breakfast to pasta, rice bowls, grilled favourites, pizza, filled doughnuts and celebration cakes, there is something for every craving.</p>
+<div class="grid"><div class="card"><div class="icon">☕</div><h3>Café</h3><p>Hot and iced coffee, matcha, boba teas, milkshakes and mocktails.</p></div>
+<div class="card"><div class="icon">🍰</div><h3>Bakehouse</h3><p>Doughnuts, brownies, cake slices, cookies, pies, muffins and bread, baked fresh.</p></div>
+<div class="card"><div class="icon">🍨</div><h3>Gelato</h3><p>Gelato scoops and bakehouse fusion specials like doughnut à la mode and waffle and gelato.</p></div></div></section></div>
+
+<div class="page" id="p-Contact"><section><h2>Visit us</h2><div class="grid">
+<div class="card"><h3>Location</h3><p>No. 1 Kashim Ibrahim Road,<br>GRA, Kano, Nigeria</p></div>
+<div class="card"><h3>Opening hours</h3><p>Open daily<br>8:00am to 10:00pm</p></div>
+<div class="card"><h3>Order and enquiries</h3><p>WhatsApp: +2347087661566<br>Instagram: @zarahcafeandbakehouse</p><a class="wa" target="_blank" href="https://wa.me/2347087661566">Chat on WhatsApp</a></div>
+</div></section></div>
+</main>
+
+<aside class="drawer" id="drawer"><button onclick="toggleCart(false)" style="float:right;border:0;background:none;font-size:22px">×</button><h2>Your cart</h2><div id="cartLines"><p>Your cart is empty.</p></div>
+<div class="line"><b>Total</b><b id="total">₦0</b></div><a class="wa" id="waCart" target="_blank" href="https://wa.me/2347087661566">Send Order on WhatsApp</a>
+<button class="cta" style="width:100%;margin-top:12px" onclick="toggleCart(false);show('Order')">Demo Checkout</button></aside>
+
+<button class="chatbtn" onclick="document.getElementById('chat').classList.toggle('on')">Ask Zarah</button>
+<div class="chat" id="chat"><div class="chathead">Zarah Café Assistant</div><div class="msgs" id="msgs"></div>
+<div class="quick"><button onclick="ask('menu')">Menu</button><button onclick="ask('order')">How to order</button><button onclick="ask('hours')">Hours</button><button onclick="ask('location')">Location</button><button onclick="ask('cake')">Cakes</button></div>
+<form class="chatform" onsubmit="sendChat(event)"><input id="chatInput" placeholder="Ask about menu, order, hours"><button>Send</button></form></div>
+
+<footer><b>Zarah Café & Bakehouse</b> • No. 1 Kashim Ibrahim Road, GRA, Kano • Open daily 8am to 10pm<br>
+WhatsApp +2347087661566 • Instagram @zarahcafeandbakehouse<br><br>
+<span style="font-size:13px">Website demo prepared by George. <a href="mailto:georgekoncept@gmail.com">Email George</a> • georgekoncept@gmail.com</span></footer>
+
+<script>
+const items=[
+["Spanish Latte","Coffee",4500,"☕","Hot or iced, sweet and smooth"],
+["Iced Caramel Latte","Coffee",5000,"🧋","Chilled espresso with caramel"],
+["Classic Matcha","Coffee",5500,"🍵","Ceremonial style matcha"],
+["Boba Tea","Coffee",5000,"🧋","Milk tea with chewy pearls"],
+["Signature Breakfast","Breakfast",12000,"🍳","Full café breakfast plate"],
+["De Buch Breakfast","Breakfast",10000,"🍽️","Nigerian style breakfast"],
+["Classic Waffle","Breakfast",7000,"🧇","Golden waffle, sweet toppings"],
+["Spicy Wings","Starters",8000,"🍗","Hot, sticky and shareable"],
+["Creamy Alfredo Pasta","Mains",12500,"🍝","Creamy pasta, add chicken or shrimp"],
+["Spaghetti Bolognese","Mains",12000,"🍝","Rich beef tomato sauce"],
+["Zarah Native Rice","Mains",11000,"🍚","Local flavours, café style"],
+["Signature Fried Rice","Mains",11500,"🍚","House fried rice bowl"],
+["Grilled Chicken","Mains",14000,"🍗","From the grill, served hot"],
+["Crispy Chicken Doughnut Burger","Mains",9500,"🍩","Zarah signature doughnut bun burger"],
+["Chicken Shawarma","Mains",7000,"🌯","Wrapped, grilled and saucy"],
+["BBQ Pizza","Pizza",15000,"🍕","Smoky BBQ chicken pizza"],
+["Pepperoni Pizza","Pizza",16000,"🍕","Classic pepperoni and cheese"],
+["Nutella Filled Doughnut","Bakehouse",3500,"🍩","Soft doughnut, Nutella centre"],
+["Lotus Cream Doughnut","Bakehouse",4000,"🍩","Lotus cream filling"],
+["Red Velvet Cake Slice","Bakehouse",6000,"🍰","Cream cheese frosting"],
+["Ooey Gooey Brownie","Bakehouse",4500,"🍫","Fudgy chocolate brownie"],
+["Gelato Scoop","Gelato",4000,"🍨","Strawberry, chocolate, vanilla, pistachio and more"],
+["Waffle and Gelato","Gelato",9000,"🧇","Warm waffle with gelato"],
+["Doughnut à la Mode","Gelato",8500,"🍩","Doughnut with gelato on top"],
+["Celebration Cake","Cakes",45000,"🎂","Custom cake, flavours and sizes on request"]
+];
+let cart={},filter="All";const pages=["Home","Menu","Order","About","Contact"];
+const fmt=n=>"₦"+n.toLocaleString();
+document.getElementById('nav').innerHTML=pages.map(p=>`<button data-p="${p}" onclick="show('${p}')">${p}</button>`).join('');
+function show(p){pages.forEach(x=>document.getElementById('p-'+x).classList.toggle('on',x===p));document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.p===p));window.scrollTo(0,0)}
+function card(i){const[name,cat,price,icon,desc]=items[i];return `<div class="card"><div class="icon">${icon}</div><h3>${name}</h3><p>${desc}</p><span class="price">${fmt(price)}</span> <span class="note">demo price</span><br><button class="add" onclick="add(${i})">Add to Cart</button></div>`}
+document.getElementById('fav').innerHTML=[17,13,8,22].map(card).join('');
+const cats=["All",...new Set(items.map(x=>x[1]))];
+function renderFilters(){document.getElementById('filters').innerHTML=cats.map(c=>`<button class="${c===filter?'on':''}" onclick="filter='${c}';renderMenu()">${c}</button>`).join('')}
+function renderMenu(){renderFilters();document.getElementById('menu').innerHTML=items.map((x,i)=>filter==="All"||x[1]===filter?card(i):"").join('')}
+function add(i){cart[i]=(cart[i]||0)+1;renderCart()}
+function renderCart(){let total=0,count=0,lines=[];Object.keys(cart).forEach(i=>{const q=cart[i],amt=items[i][2]*q;total+=amt;count+=q;lines.push(`${items[i][0]} x${q} — ${fmt(amt)}`)});
+document.getElementById('count').textContent=count;document.getElementById('total').textContent=fmt(total);document.getElementById('payTotal').textContent=fmt(total);
+document.getElementById('cartLines').innerHTML=lines.length?lines.map((l,i)=>`<div class="line"><span>${l}</span></div>`).join(''):"<p>Your cart is empty.</p>";
+const msg=encodeURIComponent("Hello Zarah Café, I would like to order:\n"+(lines.join("\n")||"")+"\nTotal: "+fmt(total));
+document.getElementById('waCart').href="https://wa.me/2347087661566?text="+msg;document.getElementById('waOrder').href="https://wa.me/2347087661566?text="+msg}
+function toggleCart(o){document.getElementById('drawer').classList.toggle('on',o)}
+function checkout(){const name=document.getElementById('custName').value||"Guest";document.getElementById('payMsg').textContent="Demo checkout successful for "+name+". In the live website, payment confirms here and the order goes straight to Zarah Café."}
+function bot(t){document.getElementById('msgs').innerHTML+=`<div class="msg bot">${t}</div>`;scrollChat()}
+function me(t){document.getElementById('msgs').innerHTML+=`<div class="msg me">${t}</div>`;scrollChat()}
+function scrollChat(){const m=document.getElementById('msgs');m.scrollTop=m.scrollHeight}
+function answer(q){q=q.toLowerCase();
+if(q.includes('hour')||q.includes('open')||q.includes('close'))return "We are open daily from 8am to 10pm.";
+if(q.includes('location')||q.includes('address')||q.includes('where'))return "Find us at No. 1 Kashim Ibrahim Road, GRA, Kano.";
+if(q.includes('cake')||q.includes('birthday'))return "We make celebration cakes in different flavours and sizes, plus decorate your own cake experience at ₦35,000 per person. Message us on WhatsApp +2347087661566 to book.";
+if(q.includes('order')||q.includes('delivery')||q.includes('buy'))return "Add items to your cart on the Menu page, then tap Send Order on WhatsApp. You can also order direct on WhatsApp +2347087661566 for pickup or delivery in Kano.";
+if(q.includes('price')||q.includes('menu')||q.includes('doughnut')||q.includes('coffee')||q.includes('pasta')||q.includes('pizza'))return "Our menu covers coffee, matcha, boba, breakfast, pasta, rice bowls, grill, pizza, doughnuts, cakes and gelato. Tap Menu at the top to see items and demo prices, then add to cart.";
+if(q.includes('experience')||q.includes('diy')||q.includes('glaz'))return "DIY Doughnut Glazing is ₦20,000 per person and Decorate Your Own Cake is ₦35,000 per person. Private bookings are also available on WhatsApp.";
+return "I can help with menu, ordering, hours, location and cakes. For anything else, WhatsApp us on +2347087661566."}
+function ask(q){me(q);setTimeout(()=>bot(answer(q)),350)}
+function sendChat(e){e.preventDefault();const v=document.getElementById('chatInput').value.trim();if(!v)return;document.getElementById('chatInput').value="";ask(v)}
+show('Home');renderMenu();renderCart();bot("Hello, welcome to Zarah Café & Bakehouse Kano. Ask me about our menu, ordering, hours or location.");
+</script></body></html>
