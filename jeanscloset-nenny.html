@@ -1,0 +1,410 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Jeanscloset Nenny | Port Harcourt</title>
+<meta name="description" content="Jeanscloset Nenny Port Harcourt. Shop jeans and tops, choose your size, order on WhatsApp.">
+<style>
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;color:#172033;background:#f7f4ef}
+a{color:inherit;text-decoration:none}button,input,select,textarea{font:inherit}
+.topbar{background:#101827;color:#fff;text-align:center;padding:9px 14px;font-size:13px;letter-spacing:.02em}
+.topbar b{color:#f5c86b}
+header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.96);backdrop-filter:blur(10px);border-bottom:1px solid #e7dfd2}
+.nav{max-width:1180px;margin:auto;display:flex;align-items:center;gap:18px;padding:14px 18px}
+.logo{font-weight:900;font-size:22px;letter-spacing:-.03em;line-height:1}.logo span{color:#b7791f}.logo small{display:block;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:#7a8494;margin-top:4px;font-weight:700}
+.links{display:flex;gap:6px;margin-left:auto;flex-wrap:wrap}.links button{border:0;background:transparent;padding:10px 13px;border-radius:999px;cursor:pointer;font-weight:700;color:#3b4658}.links button.active,.links button:hover{background:#101827;color:#fff}
+.cartBtn{border:0;background:#b7791f;color:#fff;padding:11px 16px;border-radius:999px;font-weight:800;cursor:pointer;white-space:nowrap}
+.page{display:none}.page.active{display:block}
+.wrap{max-width:1180px;margin:auto;padding:28px 18px 56px}
+.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:28px;align-items:center;padding:34px 0 26px}
+.eyebrow{color:#b7791f;font-weight:900;letter-spacing:.18em;text-transform:uppercase;font-size:12px}
+h1{font-size:clamp(40px,6vw,72px);line-height:.95;letter-spacing:-.05em;margin:12px 0 16px}
+h2{font-size:clamp(30px,4vw,46px);letter-spacing:-.04em;line-height:1.05;margin:8px 0 12px}
+h3{margin:0 0 8px;font-size:20px}.lead{font-size:18px;line-height:1.65;color:#4b5769;max-width:620px}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}.btn{border:0;border-radius:999px;padding:14px 20px;font-weight:850;cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+.btn.dark{background:#101827;color:#fff}.btn.gold{background:#b7791f;color:#fff}.btn.light{background:#fff;border:1px solid #ddd2bf;color:#172033}.btn.green{background:#128c4a;color:#fff}
+.heroCard{background:linear-gradient(145deg,#16233a,#243b63 55%,#b7791f);color:#fff;border-radius:30px;padding:28px;min-height:430px;position:relative;overflow:hidden;box-shadow:0 24px 60px rgba(16,24,39,.22)}
+.heroCard:before{content:"";position:absolute;width:340px;height:340px;border:54px solid rgba(255,255,255,.13);border-radius:50%;right:-110px;top:-90px}
+.heroCard:after{content:"JEANS";position:absolute;right:18px;bottom:8px;font-size:76px;font-weight:950;letter-spacing:-.06em;color:rgba(255,255,255,.14)}
+.heroCard h3{font-size:34px;letter-spacing:-.04em;max-width:320px;position:relative;z-index:1}.heroCard p{line-height:1.65;color:#eef2f8;max-width:360px;position:relative;z-index:1}
+.pills{display:flex;gap:8px;flex-wrap:wrap;position:relative;z-index:1;margin-top:20px}.pill{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.25);padding:8px 11px;border-radius:999px;font-size:13px;font-weight:750}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:18px 0 34px}.stat,.card{background:#fff;border:1px solid #e7dfd2;border-radius:22px;padding:20px;box-shadow:0 10px 28px rgba(23,32,51,.05)}
+.stat b{font-size:28px;display:block}.stat span{color:#667085}
+.sectionHead{display:flex;justify-content:space-between;gap:18px;align-items:end;margin:34px 0 18px}.sectionHead p{color:#667085;line-height:1.6;max-width:560px}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0 20px}.filters button{border:1px solid #ddd2bf;background:#fff;padding:10px 14px;border-radius:999px;font-weight:800;cursor:pointer}.filters button.active{background:#101827;color:#fff;border-color:#101827}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.product{background:#fff;border:1px solid #e7dfd2;border-radius:24px;overflow:hidden;box-shadow:0 12px 30px rgba(23,32,51,.06)}
+.visual{height:210px;display:flex;align-items:end;padding:18px;color:#fff;position:relative;overflow:hidden}
+.visual:before{content:"";position:absolute;inset:auto -30px -70px auto;width:190px;height:190px;border-radius:50%;background:rgba(255,255,255,.18)}
+.visual b{font-size:34px;letter-spacing:-.04em;line-height:1;position:relative;z-index:1;max-width:240px}
+.v1{background:linear-gradient(135deg,#1d3557,#457b9d)}.v2{background:linear-gradient(135deg,#111827,#6b7280)}.v3{background:linear-gradient(135deg,#7c2d12,#d97706)}.v4{background:linear-gradient(135deg,#312e81,#7c3aed)}.v5{background:linear-gradient(135deg,#831843,#db2777)}.v6{background:linear-gradient(135deg,#134e4a,#0f766e)}.v7{background:linear-gradient(135deg,#3f3f46,#a1a1aa)}.v8{background:linear-gradient(135deg,#7f1d1d,#ef4444)}.v9{background:linear-gradient(135deg,#713f12,#eab308)}
+.pbody{padding:18px}.tag{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#b7791f;font-weight:900}.pbody p{color:#667085;line-height:1.55;margin:8px 0 14px}
+.priceRow{display:flex;justify-content:space-between;align-items:center;gap:10px}.price{font-size:21px;font-weight:950}.demo{font-size:11px;color:#8a6d3b;background:#fff4d6;padding:5px 8px;border-radius:999px;font-weight:800}
+label{font-size:13px;font-weight:800;color:#3b4658;display:block;margin:14px 0 7px}
+select,input,textarea{width:100%;border:1px solid #d8d0c2;border-radius:14px;padding:12px 13px;background:#fff;color:#172033;outline:none}select:focus,input:focus,textarea:focus{border-color:#b7791f;box-shadow:0 0 0 3px rgba(183,121,31,.16)}
+.add{width:100%;margin-top:14px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:18px}.three{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+table{width:100%;border-collapse:collapse;background:#fff;border-radius:18px;overflow:hidden}th,td{padding:14px;border-bottom:1px solid #eee5d6;text-align:left}th{background:#101827;color:#fff}tr:last-child td{border-bottom:0}
+.notice{background:#fff8e6;border:1px solid #f0d48a;border-radius:18px;padding:16px;line-height:1.6;color:#5c4a12}
+.cartLine{display:flex;justify-content:space-between;gap:14px;padding:14px 0;border-bottom:1px solid #eee5d6}.cartLine small{color:#667085;display:block;margin-top:4px;line-height:1.45}
+.qty{display:flex;align-items:center;gap:8px}.qty button{width:30px;height:30px;border-radius:50%;border:1px solid #ddd2bf;background:#fff;cursor:pointer;font-weight:900}
+.total{display:flex;justify-content:space-between;font-size:20px;font-weight:950;padding:18px 0}
+footer{background:#101827;color:#dbe4f0;margin-top:20px}.foot{max-width:1180px;margin:auto;padding:34px 18px;display:flex;justify-content:space-between;gap:22px;flex-wrap:wrap;line-height:1.65}.foot b{color:#fff}.foot a{color:#f5c86b;font-weight:800}
+.chatFab{position:fixed;right:18px;bottom:18px;z-index:80;border:0;background:#128c4a;color:#fff;border-radius:999px;padding:15px 19px;font-weight:900;box-shadow:0 16px 36px rgba(0,0,0,.24);cursor:pointer}
+.chat{position:fixed;right:18px;bottom:78px;z-index:81;width:min(380px,calc(100vw - 36px));background:#fff;border:1px solid #e2d8c8;border-radius:24px;box-shadow:0 24px 60px rgba(16,24,39,.25);overflow:hidden;display:none}.chat.open{display:block}
+.chatHead{background:#101827;color:#fff;padding:16px 18px}.chatHead b{display:block}.chatHead span{font-size:13px;color:#cbd5e1}
+.chatBody{height:300px;overflow:auto;padding:16px;background:#f7f4ef}.msg{max-width:86%;padding:11px 13px;border-radius:17px;line-height:1.5;margin:0 0 10px;font-size:14px}.msg.bot{background:#fff;border:1px solid #e7dfd2;border-bottom-left-radius:5px}.msg.me{background:#dcf8c6;margin-left:auto;border-bottom-right-radius:5px}
+.quick{display:flex;gap:7px;flex-wrap:wrap;padding:10px 12px;background:#fff}.quick button{border:1px solid #ddd2bf;background:#fff;border-radius:999px;padding:8px 10px;cursor:pointer;font-weight:750;font-size:13px}
+.chatForm{display:flex;gap:8px;padding:12px;background:#fff;border-top:1px solid #eee5d6}.chatForm input{flex:1}.chatForm button{border:0;background:#101827;color:#fff;border-radius:14px;padding:0 16px;font-weight:850;cursor:pointer}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(80px);background:#101827;color:#fff;padding:13px 18px;border-radius:999px;font-weight:800;z-index:90;transition:.25s;box-shadow:0 16px 36px rgba(0,0,0,.22);max-width:calc(100vw - 32px);text-align:center}.toast.show{transform:translateX(-50%) translateY(0)}
+@media(max-width:900px){.hero,.two{grid-template-columns:1fr}.grid,.three{grid-template-columns:repeat(2,1fr)}.nav{align-items:flex-start}.links{order:3;width:100%}.nav{flex-wrap:wrap}.cartBtn{margin-left:auto}}
+@media(max-width:620px){.grid,.three,.stats{grid-template-columns:1fr}.wrap{padding:20px 14px 48px}.hero{padding-top:18px}.heroCard{min-height:340px}.links button{padding:9px 10px;font-size:14px}.logo{font-size:19px}.cartBtn{padding:10px 13px}.sectionHead{display:block}th,td{padding:11px 9px;font-size:14px}}
+</style>
+</head>
+<body>
+<div class="topbar">Port Harcourt fashion, order in minutes. <b>Demo prices shown for preview.</b></div>
+<header>
+  <nav class="nav" aria-label="Main navigation">
+    <a class="logo" href="#" onclick="showPage('home');return false">Jeanscloset <span>Nenny</span><small>Port Harcourt</small></a>
+    <div class="links">
+      <button data-nav="home" class="active" onclick="showPage('home')">Home</button>
+      <button data-nav="shop" onclick="showPage('shop')">Shop</button>
+      <button data-nav="sizes" onclick="showPage('sizes')">Sizes</button>
+      <button data-nav="about" onclick="showPage('about')">About</button>
+      <button data-nav="contact" onclick="showPage('contact')">Contact</button>
+    </div>
+    <button class="cartBtn" onclick="showPage('checkout')">Cart (<span id="cartCount">0</span>)</button>
+  </nav>
+</header>
+
+<main>
+<section id="page-home" class="page active">
+  <div class="wrap">
+    <div class="hero">
+      <div>
+        <div class="eyebrow">Jeans and tops, made easy</div>
+        <h1>Find your fit. Order without stress.</h1>
+        <p class="lead">Welcome to Jeanscloset Nenny in Port Harcourt. See jeans and tops in one place, choose your size, add to cart, then send your order straight to WhatsApp.</p>
+        <div class="btns">
+          <button class="btn dark" onclick="showPage('shop')">Shop now</button>
+          <button class="btn light" onclick="showPage('sizes')">Check my size</button>
+          <a class="btn green" target="_blank" rel="noopener" href="https://wa.me/2348069358719?text=Hello%20Jeanscloset%20Nenny%2C%20I%20want%20to%20order.">WhatsApp us</a>
+        </div>
+      </div>
+      <div class="heroCard">
+        <div class="eyebrow" style="color:#f5c86b">New season picks</div>
+        <h3>Denim that works for every day.</h3>
+        <p>Skinny, straight, wide leg, mom jeans and easy tops. Pick your size first, so ordering is fast and clear.</p>
+        <div class="pills"><span class="pill">Sizes 26 to 40</span><span class="pill">Port Harcourt delivery</span><span class="pill">WhatsApp order</span></div>
+      </div>
+    </div>
+
+    <div class="stats">
+      <div class="stat"><b>1 link</b><span>Home, shop, sizes and contact together</span></div>
+      <div class="stat"><b>Your size</b><span>Choose before you add to cart</span></div>
+      <div class="stat"><b>Fast order</b><span>Cart goes to WhatsApp ready made</span></div>
+    </div>
+
+    <div class="sectionHead">
+      <div><div class="eyebrow">Customer favourites</div><h2>Start with these</h2></div>
+      <p>Prices on this demo are labelled demo prices. Your real prices and photos can replace them before launch.</p>
+    </div>
+    <div id="featuredGrid" class="grid"></div>
+
+    <div class="sectionHead">
+      <div><div class="eyebrow">How ordering works</div><h2>Three simple steps</h2></div>
+    </div>
+    <div class="three">
+      <div class="card"><h3>1. Choose your size</h3><p>Use the size guide, then pick your size on each item.</p></div>
+      <div class="card"><h3>2. Add to cart</h3><p>Add jeans or tops. Your cart keeps the item, size and price together.</p></div>
+      <div class="card"><h3>3. Send on WhatsApp</h3><p>Tap WhatsApp order. We confirm availability, delivery and payment with you.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="page-shop" class="page">
+  <div class="wrap">
+    <div class="eyebrow">Shop</div>
+    <h2>Jeans and tops</h2>
+    <p class="lead">Choose a category, select your size, then add to cart. All prices here are demo prices for preview.</p>
+    <div class="filters" id="filters">
+      <button class="active" onclick="setFilter('all',this)">All</button>
+      <button onclick="setFilter('Jeans',this)">Jeans</button>
+      <button onclick="setFilter('Tops',this)">Tops</button>
+      <button onclick="setFilter('Sets',this)">Sets</button>
+    </div>
+    <div id="shopGrid" class="grid"></div>
+  </div>
+</section>
+
+<section id="page-sizes" class="page">
+  <div class="wrap">
+    <div class="eyebrow">Size guide</div>
+    <h2>Choose the right size</h2>
+    <p class="lead">Use your waist measurement as a guide. If you are between sizes, message us on WhatsApp and we will help you choose.</p>
+    <div class="two" style="margin-top:24px">
+      <div>
+        <table>
+          <thead><tr><th>Jean size</th><th>Waist</th><th>Best for</th></tr></thead>
+          <tbody>
+            <tr><td>26</td><td>26 in</td><td>Very slim fit</td></tr>
+            <tr><td>28</td><td>28 in</td><td>Slim fit</td></tr>
+            <tr><td>30</td><td>30 in</td><td>Regular fit</td></tr>
+            <tr><td>32</td><td>32 in</td><td>Comfort fit</td></tr>
+            <tr><td>34</td><td>34 in</td><td>Relaxed fit</td></tr>
+            <tr><td>36</td><td>36 in</td><td>Plus comfort</td></tr>
+            <tr><td>38</td><td>38 in</td><td>Plus relaxed</td></tr>
+            <tr><td>40</td><td>40 in</td><td>Extra room</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="card">
+        <h3>Top sizes</h3>
+        <p><b>S</b> small, <b>M</b> medium, <b>L</b> large, <b>XL</b> extra large, <b>XXL</b> double extra large.</p>
+        <div class="notice">Not sure? Send your normal jean size and top size on WhatsApp. We will confirm the best fit before you pay.</div>
+        <div class="btns">
+          <button class="btn dark" onclick="showPage('shop')">Shop with my size</button>
+          <a class="btn green" target="_blank" rel="noopener" href="https://wa.me/2348069358719?text=Hello%20Jeanscloset%20Nenny%2C%20please%20help%20me%20choose%20my%20size.">Ask on WhatsApp</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="page-about" class="page">
+  <div class="wrap">
+    <div class="eyebrow">About us</div>
+    <h2>Jeanscloset Nenny, Port Harcourt</h2>
+    <p class="lead">We help you look good without scrolling through endless posts to order. See the style, pick your size, and send your order in one clear WhatsApp message.</p>
+    <div class="three" style="margin-top:26px">
+      <div class="card"><h3>Clear sizes</h3><p>Every item asks for size before cart, so there is less back and forth.</p></div>
+      <div class="card"><h3>Easy ordering</h3><p>Your cart is prepared for WhatsApp with item, size and total.</p></div>
+      <div class="card"><h3>Help before payment</h3><p>We confirm availability and delivery with you before payment.</p></div>
+    </div>
+    <div class="notice" style="margin-top:22px">This is a demo website. Real product photos, correct prices, delivery areas and payment details can be added for the live shop.</div>
+  </div>
+</section>
+
+<section id="page-contact" class="page">
+  <div class="wrap">
+    <div class="eyebrow">Contact</div>
+    <h2>Talk to Jeanscloset Nenny</h2>
+    <p class="lead">Questions about size, delivery or availability? Send a WhatsApp message and we will reply.</p>
+    <div class="two" style="margin-top:24px">
+      <div class="card">
+        <h3>WhatsApp</h3>
+        <p>+2348069358719</p>
+        <a class="btn green" target="_blank" rel="noopener" href="https://wa.me/2348069358719?text=Hello%20Jeanscloset%20Nenny%2C%20I%20have%20a%20question.">Chat on WhatsApp</a>
+      </div>
+      <div class="card">
+        <h3>Location</h3>
+        <p>Port Harcourt, Rivers State.</p>
+        <p>Delivery details are confirmed on WhatsApp before payment.</p>
+        <button class="btn dark" onclick="showPage('shop')">Start shopping</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="page-checkout" class="page">
+  <div class="wrap">
+    <div class="eyebrow">Cart and checkout</div>
+    <h2>Your order</h2>
+    <p class="lead">Check your items and sizes, add your details, then send the order to WhatsApp or try the demo checkout.</p>
+    <div class="two" style="margin-top:24px;align-items:start">
+      <div class="card">
+        <h3>Cart</h3>
+        <div id="cartItems"></div>
+        <div class="total"><span>Total</span><span id="cartTotal">₦0</span></div>
+        <p style="color:#667085;line-height:1.6">Demo prices only. Delivery fee and payment are confirmed on WhatsApp.</p>
+        <button class="btn green" style="width:100%;justify-content:center" onclick="sendWhatsAppOrder()">Send order on WhatsApp</button>
+      </div>
+      <form class="card" onsubmit="demoCheckout(event)">
+        <h3>Demo checkout</h3>
+        <label for="custName">Full name</label>
+        <input id="custName" required placeholder="Your name">
+        <label for="custPhone">Phone number</label>
+        <input id="custPhone" required placeholder="Your phone number">
+        <label for="custArea">Delivery area in Port Harcourt</label>
+        <input id="custArea" required placeholder="Example, GRA, Rumuola, Choba">
+        <label for="custNote">Note</label>
+        <textarea id="custNote" rows="3" placeholder="Anything we should know"></textarea>
+        <button class="btn dark" style="width:100%;justify-content:center;margin-top:18px" type="submit">Pay demo checkout</button>
+        <p id="checkoutMsg" style="line-height:1.6;color:#128c4a;font-weight:750"></p>
+      </form>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="foot">
+    <div><b>Jeanscloset Nenny</b><br>Jeans and tops in Port Harcourt.<br>WhatsApp: +2348069358719</div>
+    <div>Demo website preview.<br>Prices shown are demo prices.<br><a href="mailto:georgekoncept@gmail.com">Email George</a> · georgekoncept@gmail.com</div>
+  </div>
+</footer>
+
+<button class="chatFab" onclick="toggleChat()">Ask Nenny</button>
+<div class="chat" id="chatBox" aria-label="Chatbot">
+  <div class="chatHead"><b>Ask Nenny</b><span>Sizes, delivery and ordering help</span></div>
+  <div class="chatBody" id="chatBody"></div>
+  <div class="quick">
+    <button onclick="askBot('What sizes do you have?')">Sizes</button>
+    <button onclick="askBot('How does delivery work?')">Delivery</button>
+    <button onclick="askBot('How do I order?')">How to order</button>
+    <button onclick="askBot('What are your prices?')">Prices</button>
+  </div>
+  <form class="chatForm" onsubmit="sendChat(event)">
+    <input id="chatInput" placeholder="Type your question" autocomplete="off">
+    <button type="submit">Send</button>
+  </form>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+const WA_NUMBER = '2348069358719';
+const products = [
+  {id:1,name:'Classic Skinny Jeans',cat:'Jeans',price:18500,desc:'Clean everyday skinny fit with stretch comfort.',sizes:['26','28','30','32','34','36'],cls:'v1',label:'Skinny'},
+  {id:2,name:'High Waist Mom Jeans',cat:'Jeans',price:21000,desc:'Relaxed high waist style, easy to dress up or down.',sizes:['28','30','32','34','36','38'],cls:'v2',label:'Mom Jeans'},
+  {id:3,name:'Wide Leg Denim',cat:'Jeans',price:23500,desc:'Soft wide leg look for a bold, comfortable outfit.',sizes:['30','32','34','36','38','40'],cls:'v3',label:'Wide Leg'},
+  {id:4,name:'Straight Fit Jeans',cat:'Jeans',price:19500,desc:'Straight leg classic that works with tees and tops.',sizes:['28','30','32','34','36'],cls:'v4',label:'Straight'},
+  {id:5,name:'Ripped Boyfriend Jeans',cat:'Jeans',price:22000,desc:'Relaxed boyfriend fit with a casual ripped finish.',sizes:['30','32','34','36','38'],cls:'v5',label:'Boyfriend'},
+  {id:6,name:'Black Stretch Jeans',cat:'Jeans',price:20000,desc:'Black stretch denim for day to night styling.',sizes:['26','28','30','32','34','36','38'],cls:'v6',label:'Black Denim'},
+  {id:7,name:'Basic Fitted Top',cat:'Tops',price:8500,desc:'Soft fitted top that pairs with every jean.',sizes:['S','M','L','XL','XXL'],cls:'v7',label:'Fitted Top'},
+  {id:8,name:'Graphic Tee',cat:'Tops',price:9500,desc:'Easy graphic tee for casual Port Harcourt days.',sizes:['S','M','L','XL','XXL'],cls:'v8',label:'Graphic Tee'},
+  {id:9,name:'Jeans and Top Set',cat:'Sets',price:28500,desc:'A ready outfit, jeans plus matching top.',sizes:['28','30','32','34','36'],cls:'v9',label:'Full Set'}
+];
+let cart = [];
+let currentFilter = 'all';
+
+function money(n){ return '₦' + n.toLocaleString('en-NG'); }
+function showPage(page){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById('page-'+page).classList.add('active');
+  document.querySelectorAll('[data-nav]').forEach(b=>b.classList.toggle('active', b.dataset.nav===page));
+  window.scrollTo({top:0,behavior:'smooth'});
+  if(page==='checkout') renderCart();
+}
+function productCard(p){
+  const options = p.sizes.map(s=>'<option value="'+s+'">Size '+s+'</option>').join('');
+  return '<article class="product">'
+    + '<div class="visual '+p.cls+'"><b>'+p.label+'</b></div>'
+    + '<div class="pbody"><div class="tag">'+p.cat+'</div><h3>'+p.name+'</h3><p>'+p.desc+'</p>'
+    + '<div class="priceRow"><span class="price">'+money(p.price)+'</span><span class="demo">Demo price</span></div>'
+    + '<label for="size-'+p.id+'">Choose size</label><select id="size-'+p.id+'">'+options+'</select>'
+    + '<button class="btn dark add" onclick="addToCart('+p.id+')">Add to cart</button>'
+    + '</div></article>';
+}
+function renderProducts(){
+  document.getElementById('featuredGrid').innerHTML = products.slice(0,3).map(productCard).join('');
+  const list = currentFilter==='all' ? products : products.filter(p=>p.cat===currentFilter);
+  document.getElementById('shopGrid').innerHTML = list.map(productCard).join('');
+}
+function setFilter(filter, btn){
+  currentFilter = filter;
+  document.querySelectorAll('#filters button').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  renderProducts();
+}
+function addToCart(id){
+  const p = products.find(x=>x.id===id);
+  const sizeEl = document.getElementById('size-'+id);
+  const size = sizeEl ? sizeEl.value : p.sizes[0];
+  const found = cart.find(x=>x.id===id && x.size===size);
+  if(found) found.qty += 1;
+  else cart.push({id:p.id,name:p.name,price:p.price,size:size,qty:1});
+  updateCartCount();
+  toast(p.name+' size '+size+' added to cart');
+}
+function updateCartCount(){
+  document.getElementById('cartCount').textContent = cart.reduce((sum,x)=>sum+x.qty,0);
+}
+function cartTotal(){ return cart.reduce((sum,x)=>sum+(x.price*x.qty),0); }
+function renderCart(){
+  const box = document.getElementById('cartItems');
+  if(!cart.length){
+    box.innerHTML = '<p style="color:#667085;line-height:1.6">Your cart is empty. Go to Shop, choose your size, then add an item.</p>';
+  } else {
+    box.innerHTML = cart.map((x,i)=>
+      '<div class="cartLine"><div><b>'+x.name+'</b><small>Size '+x.size+' · '+money(x.price)+' each</small></div>'
+      + '<div style="text-align:right"><div class="qty"><button onclick="changeQty('+i+',-1)">−</button><b>'+x.qty+'</b><button onclick="changeQty('+i+',1)">+</button></div>'
+      + '<b>'+money(x.price*x.qty)+'</b></div></div>'
+    ).join('');
+  }
+  document.getElementById('cartTotal').textContent = money(cartTotal());
+  updateCartCount();
+}
+function changeQty(index, delta){
+  cart[index].qty += delta;
+  if(cart[index].qty <= 0) cart.splice(index,1);
+  renderCart();
+}
+function orderText(){
+  if(!cart.length) return '';
+  const lines = cart.map(x=>'- '+x.name+' | Size '+x.size+' | Qty '+x.qty+' | '+money(x.price*x.qty));
+  return 'Hello Jeanscloset Nenny, I want to order:\n' + lines.join('\n') + '\nTotal: ' + money(cartTotal()) + '\nPlease confirm availability and delivery.';
+}
+function sendWhatsAppOrder(){
+  if(!cart.length){ toast('Add an item to cart first'); showPage('shop'); return; }
+  window.open('https://wa.me/'+WA_NUMBER+'?text='+encodeURIComponent(orderText()), '_blank');
+}
+function demoCheckout(event){
+  event.preventDefault();
+  const msg = document.getElementById('checkoutMsg');
+  if(!cart.length){ msg.style.color='#b42318'; msg.textContent='Your cart is empty. Add an item first.'; return; }
+  const name = document.getElementById('custName').value.trim();
+  msg.style.color='#128c4a';
+  msg.textContent = 'Demo checkout successful, '+name+'. This is a preview only, no real payment was taken. For a real order, tap Send order on WhatsApp.';
+  toast('Demo checkout complete');
+}
+function toast(text){
+  const t = document.getElementById('toast');
+  t.textContent = text;
+  t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'), 2400);
+}
+function toggleChat(){
+  const box = document.getElementById('chatBox');
+  box.classList.toggle('open');
+  if(box.classList.contains('open') && !document.getElementById('chatBody').children.length){
+    botSay('Hello, welcome to Jeanscloset Nenny. Ask me about sizes, delivery, prices or how to order.');
+  }
+}
+function addMsg(text, who){
+  const body = document.getElementById('chatBody');
+  const div = document.createElement('div');
+  div.className = 'msg ' + who;
+  div.textContent = text;
+  body.appendChild(div);
+  body.scrollTop = body.scrollHeight;
+}
+function botSay(text){ addMsg(text,'bot'); }
+function answer(q){
+  const s = q.toLowerCase();
+  if(s.includes('size') || s.includes('fit')) return 'Jeans sizes run from 26 to 40. Tops run S to XXL. Open the Sizes page for the guide, or tell us your normal size on WhatsApp and we will help you choose.';
+  if(s.includes('deliver') || s.includes('location') || s.includes('port')) return 'We are in Port Harcourt. Delivery area and fee are confirmed on WhatsApp before payment, so send your area when you order.';
+  if(s.includes('price') || s.includes('cost') || s.includes('how much')) return 'Prices on this demo are demo prices for preview. Jeans show from ₦18,500 and tops from ₦8,500 on the demo. Real prices will be confirmed before payment.';
+  if(s.includes('order') || s.includes('buy') || s.includes('cart')) return 'Go to Shop, choose your size, add to cart, then tap Cart and Send order on WhatsApp. Your item, size and total will be ready in the message.';
+  if(s.includes('pay') || s.includes('transfer')) return 'Payment is confirmed on WhatsApp after we check availability and delivery. The checkout on this page is a demo only.';
+  if(s.includes('hello') || s.includes('hi')) return 'Hello, welcome to Jeanscloset Nenny. Do you want help with size, delivery or ordering?';
+  return 'I can help with sizes, delivery, prices and ordering. For anything else, tap WhatsApp us and the team will reply.';
+}
+function askBot(q){
+  if(!document.getElementById('chatBox').classList.contains('open')) toggleChat();
+  addMsg(q,'me');
+  setTimeout(()=>botSay(answer(q)), 250);
+}
+function sendChat(event){
+  event.preventDefault();
+  const input = document.getElementById('chatInput');
+  const q = input.value.trim();
+  if(!q) return;
+  input.value = '';
+  askBot(q);
+}
+renderProducts();
+renderCart();
+</script>
+</body>
+</html>
