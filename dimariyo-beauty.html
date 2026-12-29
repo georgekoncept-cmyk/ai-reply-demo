@@ -40,6 +40,12 @@ footer a{color:#f2c879}
 .quick{display:flex;gap:6px;flex-wrap:wrap;padding:10px}.quick button{border:1px solid #ecc7d5;background:#fff;border-radius:999px;padding:7px 11px;font-size:13px}
 .chatRow{display:flex;border-top:1px solid #f3d9e2}.chatRow input{border:0;margin:0;border-radius:0}.chatRow button{border:0;background:#b98a4a;color:#fff;padding:0 18px}
 @media(max-width:700px){form{grid-template-columns:1fr}.nav{justify-content:center;text-align:center}.logo span{text-align:center}section{padding:40px 0}}
+
+.card{overflow:hidden}.card-img{width:100%;height:190px;object-fit:cover;display:block;border-radius:14px;margin:0 0 14px;background:#eee}
+.hero-img{width:100%;height:min(52vh,460px);object-fit:cover;display:block;border-radius:24px;margin:22px 0;box-shadow:0 18px 45px rgba(0,0,0,.18)}
+.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;margin:22px 0}.gallery img{width:100%;height:210px;object-fit:cover;border-radius:16px;display:block}
+.product .visual{padding:0!important;overflow:hidden}.product .visual img{width:100%;height:100%;min-height:220px;object-fit:cover;display:block}
+@media(max-width:640px){.card-img{height:170px}.hero-img{height:300px}.gallery{grid-template-columns:1fr 1fr}.gallery img{height:150px}}
 </style></head><body>
 <header><div class="nav"><div class="logo">Dimariyo Beauty Planet<span>Spa &amp; Skincare · Jos</span></div>
 <nav class="menu" id="menu">
@@ -48,7 +54,7 @@ footer a{color:#f2c879}
 
 <main>
 <div class="page active" id="page-home">
-<div class="hero"><div class="wrap"><div class="eyebrow">The well-being of your skin, our topmost priority</div>
+<div class="hero"><div class="wrap"><img class="hero-img" src="https://images.unsplash.com/photo-1544161515-4ab6ce6db874?auto=format&fit=crop&w=1400&q=80" alt="Dimariyo beauty spa treatment"><div class="eyebrow">The well-being of your skin, our topmost priority</div>
 <h1>Relax. Rejuvenate. Revive.</h1>
 <p class="lead">Dimariyo Beauty Planet is Jos spa and skincare care for facials, massage, body treatments, waxing and nails. See treatments, choose your time, and book in minutes, no product purchase needed.</p>
 <button class="btn" onclick="showPage('book')">Book a treatment</button><button class="btn light" onclick="showPage('treatments')">View treatments</button>
@@ -95,7 +101,7 @@ footer a{color:#f2c879}
 <div class="card"><h3>For every occasion</h3><p>Birthdays, bridal prep, couples treats, friends pamper days and simple self care.</p></div>
 <div class="card"><h3>Easy to reach</h3><p>Inside Ninzo Plaza, Kufang, Jos. Book ahead on WhatsApp so your time is kept for you.</p></div>
 </div><h2>What clients say</h2><div class="grid" id="testiAbout"></div>
-</div></section></div>
+</div><div class="gallery"><img loading="lazy" src="https://images.unsplash.com/photo-1519014816548-bf5fe059798b?auto=format&fit=crop&w=700&q=80" alt="Dimariyo beauty spa treatment"><img loading="lazy" src="https://images.unsplash.com/photo-1519415943484-9fa1873496d4?auto=format&fit=crop&w=700&q=80" alt="Dimariyo beauty spa treatment"><img loading="lazy" src="https://images.unsplash.com/photo-1596178060671-7a80dc8059ea?auto=format&fit=crop&w=700&q=80" alt="Dimariyo beauty spa treatment"><img loading="lazy" src="https://images.unsplash.com/photo-1512290923902-8a9f81dc236c?auto=format&fit=crop&w=700&q=80" alt="Dimariyo beauty spa treatment"></div></section></div>
 
 <div class="page" id="page-contact"><section><div class="wrap">
 <div class="eyebrow">Contact</div><h2>Visit us in Jos</h2>
@@ -148,8 +154,9 @@ document.querySelectorAll('#menu button').forEach(b=>b.classList.toggle('active'
 document.querySelectorAll('#menu button').forEach(b=>b.onclick=()=>showPage(b.dataset.page));
 const cats=['All',...new Set(treatments.map(t=>t[1]))];
 const filters=document.getElementById('filters'),grid=document.getElementById('treatGrid');
+const IMGS=['https://images.unsplash.com/photo-1519014816548-bf5fe059798b?auto=format&fit=crop&w=900&q=80', 'https://images.unsplash.com/photo-1519415943484-9fa1873496d4?auto=format&fit=crop&w=900&q=80', 'https://images.unsplash.com/photo-1596178060671-7a80dc8059ea?auto=format&fit=crop&w=900&q=80', 'https://images.unsplash.com/photo-1512290923902-8a9f81dc236c?auto=format&fit=crop&w=900&q=80', 'https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=900&q=80', 'https://images.unsplash.com/photo-1522337660859-02fbefca4702?auto=format&fit=crop&w=900&q=80', 'https://images.unsplash.com/photo-1604654894610-df63bc536371?auto=format&fit=crop&w=900&q=80', 'https://images.unsplash.com/photo-1487412947147-5cebf100ffc2?auto=format&fit=crop&w=900&q=80', 'https://images.unsplash.com/photo-1616394584738-fc6e612e71b9?auto=format&fit=crop&w=900&q=80', 'https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&w=900&q=80', 'https://images.unsplash.com/photo-1600334129128-685c5582fd35?auto=format&fit=crop&w=900&q=80', 'https://images.unsplash.com/photo-1544161515-4ab6ce6db874?auto=format&fit=crop&w=900&q=80'];function pickImg(n){let h=0;for(const c of n)h=(h*31+c.charCodeAt(0))>>>0;return IMGS[h%IMGS.length]}
 function renderTreat(cat){grid.innerHTML=treatments.filter(t=>cat==='All'||t[1]===cat).map(t=>
-`<div class="card"><div class="demo">${t[1]} · Demo price</div><h3>${t[0]}</h3><p>${t[3]}</p><p class="price">${money(t[2])}</p><button class="btn" onclick="bookThis('${t[0].replace(/'/g,"\\'")}')">Book this</button></div>`).join('')}
+`<div class="card"><img class="card-img" loading="lazy" src="${pickImg(t[0])}" alt="${t[0]} at Dimariyo Beauty Planet"><div class="demo">${t[1]} · Demo price</div><h3>${t[0]}</h3><p>${t[3]}</p><p class="price">${money(t[2])}</p><button class="btn" onclick="bookThis('${t[0].replace(/'/g,"\\'")}')">Book this</button></div>`).join('')}
 cats.forEach((c,i)=>{const b=document.createElement('button');b.textContent=c;if(i===0)b.className='active';
 b.onclick=()=>{filters.querySelectorAll('button').forEach(x=>x.classList.remove('active'));b.classList.add('active');renderTreat(c)};filters.appendChild(b)});
 renderTreat('All');
