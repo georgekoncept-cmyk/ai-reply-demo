@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dimariyo Beauty Planet — Spa & Skincare in Jos</title>
+<meta name="description" content="Dimariyo Beauty Planet, spa and skincare in Jos. Facials, massage, body treatments, waxing, nails. Book on WhatsApp.">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Georgia,'Times New Roman',serif;color:#3d2230;background:#fff8f5}
+a{color:inherit}button{font-family:inherit;cursor:pointer}
+header{position:sticky;top:0;z-index:50;background:rgba(255,248,245,.96);backdrop-filter:blur(8px);border-bottom:1px solid #f3d9e2}
+.nav{max-width:1180px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 20px;flex-wrap:wrap}
+.logo{font-size:24px;font-weight:700;letter-spacing:.5px;color:#8e2453}.logo span{display:block;font-size:11px;letter-spacing:3px;text-transform:uppercase;color:#b98a4a;font-family:Arial,sans-serif}
+.menu{display:flex;gap:8px;flex-wrap:wrap}.menu button{border:0;background:transparent;padding:10px 14px;border-radius:999px;font-size:15px;color:#5b3547}
+.menu button.active,.menu button:hover{background:#8e2453;color:#fff}
+.page{display:none}.page.active{display:block}
+.wrap{max-width:1180px;margin:auto;padding:0 20px}
+.hero{padding:72px 0 56px;background:radial-gradient(circle at 85% 15%,#ffd9e8,transparent 42%),linear-gradient(135deg,#fff8f5,#ffeef4 55%,#fdf3e3)}
+.eyebrow{font-family:Arial,sans-serif;letter-spacing:3px;text-transform:uppercase;font-size:12px;color:#b98a4a;font-weight:700}
+h1{font-size:clamp(40px,6vw,72px);line-height:1.02;margin:14px 0;color:#571b36;max-width:760px}
+h2{font-size:clamp(30px,4vw,44px);color:#571b36;margin:0 0 12px}h3{color:#8e2453}
+.lead{font-size:19px;line-height:1.65;color:#6b4759;max-width:680px}
+.btn{display:inline-block;border:0;border-radius:999px;padding:14px 24px;background:#8e2453;color:#fff;text-decoration:none;font-size:16px;margin:8px 8px 0 0}
+.btn.gold{background:#b98a4a}.btn.light{background:#fff;color:#8e2453;border:1px solid #ecc7d5}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;margin:28px 0}
+.card{background:#fff;border:1px solid #f3d9e2;border-radius:22px;padding:24px;box-shadow:0 12px 30px rgba(142,36,83,.07)}
+.card .icon{font-size:30px}.price{font-family:Arial,sans-serif;font-weight:700;color:#8e2453}.demo{font-family:Arial,sans-serif;font-size:11px;letter-spacing:1px;text-transform:uppercase;color:#b98a4a}
+section{padding:56px 0}.alt{background:#fff0f5}
+.why{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.why div{background:#571b36;color:#ffeef4;border-radius:20px;padding:22px}.why b{color:#f2c879}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}.filters button{border:1px solid #ecc7d5;background:#fff;border-radius:999px;padding:9px 16px}.filters button.active{background:#8e2453;color:#fff}
+form{background:#fff;border:1px solid #f3d9e2;border-radius:24px;padding:26px;display:grid;grid-template-columns:1fr 1fr;gap:14px}
+label{font-family:Arial,sans-serif;font-size:13px;font-weight:700;color:#6b4759}input,select,textarea{width:100%;margin-top:6px;padding:13px;border:1px solid #e8cbd7;border-radius:12px;font-size:16px;background:#fffafc}
+.full{grid-column:1/-1}.note{font-family:Arial,sans-serif;font-size:13px;color:#8a6a79;line-height:1.6}
+.testi{font-style:italic;line-height:1.65}.stars{color:#b98a4a;letter-spacing:2px}
+footer{background:#3d1226;color:#f7dbe7;padding:36px 0;font-family:Arial,sans-serif;font-size:14px;line-height:1.8}
+footer a{color:#f2c879}
+#chatBtn{position:fixed;right:18px;bottom:18px;z-index:60;border:0;border-radius:999px;padding:15px 20px;background:#8e2453;color:#fff;box-shadow:0 14px 30px rgba(0,0,0,.25);font-size:15px}
+#chat{position:fixed;right:18px;bottom:78px;z-index:60;width:min(360px,calc(100vw - 36px));background:#fff;border-radius:22px;box-shadow:0 24px 60px rgba(0,0,0,.28);overflow:hidden;display:none}
+#chat.open{display:block}.chatHead{background:#8e2453;color:#fff;padding:16px;font-weight:700}
+#chatLog{height:280px;overflow:auto;padding:14px;background:#fff8f5;font-family:Arial,sans-serif;font-size:14px;line-height:1.5}
+.msg{margin:8px 0;padding:10px 12px;border-radius:14px;max-width:88%}.bot{background:#ffeef4}.me{background:#571b36;color:#fff;margin-left:auto}
+.quick{display:flex;gap:6px;flex-wrap:wrap;padding:10px}.quick button{border:1px solid #ecc7d5;background:#fff;border-radius:999px;padding:7px 11px;font-size:13px}
+.chatRow{display:flex;border-top:1px solid #f3d9e2}.chatRow input{border:0;margin:0;border-radius:0}.chatRow button{border:0;background:#b98a4a;color:#fff;padding:0 18px}
+@media(max-width:700px){form{grid-template-columns:1fr}.nav{justify-content:center;text-align:center}.logo span{text-align:center}section{padding:40px 0}}
+</style></head><body>
+<header><div class="nav"><div class="logo">Dimariyo Beauty Planet<span>Spa &amp; Skincare · Jos</span></div>
+<nav class="menu" id="menu">
+<button data-page="home" class="active">Home</button><button data-page="treatments">Treatments</button><button data-page="book">Book</button><button data-page="about">About</button><button data-page="contact">Contact</button>
+</nav></div></header>
+
+<main>
+<div class="page active" id="page-home">
+<div class="hero"><div class="wrap"><div class="eyebrow">The well-being of your skin, our topmost priority</div>
+<h1>Relax. Rejuvenate. Revive.</h1>
+<p class="lead">Dimariyo Beauty Planet is Jos spa and skincare care for facials, massage, body treatments, waxing and nails. See treatments, choose your time, and book in minutes, no product purchase needed.</p>
+<button class="btn" onclick="showPage('book')">Book a treatment</button><button class="btn light" onclick="showPage('treatments')">View treatments</button>
+<div class="grid">
+<div class="card"><div class="icon">✿</div><h3>Facials &amp; skin correction</h3><p>Care for acne, sunburn, dark areas and dull skin.</p></div>
+<div class="card"><div class="icon">♡</div><h3>Massage &amp; body care</h3><p>Swedish, deep tissue, hot stone, scrubbing, steaming and jacuzzi bath.</p></div>
+<div class="card"><div class="icon">✦</div><h3>Waxing, nails &amp; pamper days</h3><p>Smooth skin, neat nails and packages for couples and friends.</p></div>
+</div></div></div>
+<section><div class="wrap"><h2>Why a website helps a spa</h2><p class="lead">You do not need to sell products. Your website sells the appointment.</p>
+<div class="why">
+<div><b>Found on Google</b><p>People searching “spa in Jos” or “facial in Jos” find you, not only Instagram followers.</p></div>
+<div><b>Booked while you work</b><p>Clients pick treatment, date and time. The booking lands on your WhatsApp ready to confirm.</p></div>
+<div><b>Trust before arrival</b><p>Treatments, prices, location, hours and reviews in one place, so new clients arrive confident.</p></div>
+<div><b>Packages that fill quiet days</b><p>Glow, relax and couples packages promoted to people already looking to pamper themselves.</p></div>
+</div></div></section>
+<section class="alt"><div class="wrap"><h2>Client love</h2><div class="grid" id="testiHome"></div></div></section>
+</div>
+
+<div class="page" id="page-treatments"><section><div class="wrap">
+<div class="eyebrow">Treatments</div><h2>Choose your pamper</h2>
+<p class="note">Demo prices shown for preview. Final prices confirmed by Dimariyo Beauty Planet before booking.</p>
+<div class="filters" id="filters"></div><div class="grid" id="treatGrid"></div>
+</div></section></div>
+
+<div class="page" id="page-book"><section><div class="wrap">
+<div class="eyebrow">Book</div><h2>Book your treatment</h2>
+<p class="lead">Pick a treatment, date and time. We prepare your booking message for WhatsApp, you tap send, and the spa confirms.</p>
+<form id="bookForm">
+<label>Your name<input id="bName" required placeholder="Full name"></label>
+<label>Phone / WhatsApp<input id="bPhone" required placeholder="0800 000 0000"></label>
+<label>Treatment<select id="bService" required></select></label>
+<label>Preferred date<input id="bDate" type="date" required></label>
+<label>Preferred time<input id="bTime" type="time" required></label>
+<label>People<select id="bPeople"><option>1 person</option><option>2 people</option><option>3 or more</option></select></label>
+<label class="full">Anything we should know?<textarea id="bNote" rows="3" placeholder="Skin concern, occasion, gift booking..."></textarea></label>
+<div class="full"><button class="btn" type="submit">Send booking on WhatsApp</button><p class="note" id="bookMsg"></p></div>
+</form></div></section></div>
+
+<div class="page" id="page-about"><section><div class="wrap">
+<div class="eyebrow">About</div><h2>Dimariyo Beauty Planet</h2>
+<p class="lead">A spa and skincare home in Jos for people who want their skin cared for properly. From corrective facials for acne, sunburn and dark areas, to massage, body steaming, waxing and nails, every visit is built around rest and visible care.</p>
+<div class="grid">
+<div class="card"><h3>Our promise</h3><p>The well-being of your skin is our topmost priority.</p></div>
+<div class="card"><h3>For every occasion</h3><p>Birthdays, bridal prep, couples treats, friends pamper days and simple self care.</p></div>
+<div class="card"><h3>Easy to reach</h3><p>Inside Ninzo Plaza, Kufang, Jos. Book ahead on WhatsApp so your time is kept for you.</p></div>
+</div><h2>What clients say</h2><div class="grid" id="testiAbout"></div>
+</div></section></div>
+
+<div class="page" id="page-contact"><section><div class="wrap">
+<div class="eyebrow">Contact</div><h2>Visit us in Jos</h2>
+<div class="grid">
+<div class="card"><h3>Location</h3><p>No. 2A/2B Ninzo Plaza, Kufang Miango Road by FDA Junction, Jos, Plateau State.</p></div>
+<div class="card"><h3>Opening hours</h3><p>Monday to Saturday: 9am to 7pm<br>Sunday: 3pm to 8pm</p></div>
+<div class="card"><h3>Book on WhatsApp</h3><p>+234 703 316 7604</p><a class="btn" target="_blank" href="https://wa.me/2347033167604?text=Hello%20Dimariyo%20Beauty%20Planet%2C%20I%20want%20to%20book%20a%20treatment.">Chat now</a></div>
+</div></div></section></div>
+</main>
+
+<footer><div class="wrap">Dimariyo Beauty Planet · Ninzo Plaza, Kufang Miango Road, Jos · +234 703 316 7604<br>
+Demo website preview. <a href="mailto:georgekoncept@gmail.com">Email George</a> · georgekoncept@gmail.com</div></footer>
+
+<button id="chatBtn" onclick="toggleChat()">Ask Dimariyo</button>
+<div id="chat"><div class="chatHead">Ask Dimariyo Beauty Planet</div><div id="chatLog"></div>
+<div class="quick"><button onclick="ask('treatments')">Treatments</button><button onclick="ask('prices')">Prices</button><button onclick="ask('book')">Book</button><button onclick="ask('location')">Location</button><button onclick="ask('hours')">Hours</button></div>
+<div class="chatRow"><input id="chatInput" placeholder="Type your question"><button onclick="sendChat()">Send</button></div></div>
+
+<script>
+const WA='2347033167604';
+const treatments=[
+['Signature Facial','Facials',15000,'Deep cleanse, steam and glow finish for tired skin.'],
+['Acne & Sunburn Correction Facial','Facials',25000,'Targeted care for acne, sunburn and dark areas.'],
+['Instant Glow Facial','Facials',20000,'Brightening facial before events and photos.'],
+['Swedish Massage','Massage',20000,'Gentle full body relaxation.'],
+['Deep Tissue Massage','Massage',30000,'Firm pressure for tension and body pain.'],
+['Hot Stone Massage','Massage',30000,'Warm stones to melt stress away.'],
+['Body Scrubbing & Steaming','Body',20000,'Exfoliation plus steam for smooth skin.'],
+['Body Polish & Steaming','Body',25000,'Polish, steam and soft glowing finish.'],
+['Jacuzzi Bath','Body',19000,'Warm soak to relax body and mind.'],
+['Skin Tag Removal','Body',20000,'Careful removal, consultation first.'],
+['Waxing — Legs','Waxing & Nails',10000,'Smooth legs, neat finish.'],
+['Waxing — Hands / Chest','Waxing & Nails',10000,'Clean waxing for hands or chest.'],
+['Pedicure','Waxing & Nails',6000,'Soak, care and polish.'],
+['Manicure','Waxing & Nails',3000,'Neat hands, clean nails.'],
+['Gel Polish','Waxing & Nails',5000,'Glossy gel colour that lasts.'],
+['Acrylic Nails','Waxing & Nails',7000,'Acrylic set, price from demo rate.'],
+['Glow Package','Packages',45000,'Facial, scrub and massage pamper combo.'],
+['Relax & Unwind Package','Packages',55000,'Massage, jacuzzi and facial reset.'],
+['Couples / Friends Treat','Packages',90000,'Pamper time for two, book ahead.']
+];
+const testimonials=[
+['My skin felt so soft after the steaming and scrub. I booked again before leaving.','Client, Jos'],
+['The facial helped my sunburn calm down. Gentle hands, clean space, no rush.','Facial client'],
+['We came as friends for a pamper day and left glowing. Booking was easy.','Pamper day guest']
+];
+function money(n){return '₦'+n.toLocaleString('en-NG')}
+function showPage(id){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id==='page-'+id));
+document.querySelectorAll('#menu button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));window.scrollTo({top:0,behavior:'smooth'})}
+document.querySelectorAll('#menu button').forEach(b=>b.onclick=()=>showPage(b.dataset.page));
+const cats=['All',...new Set(treatments.map(t=>t[1]))];
+const filters=document.getElementById('filters'),grid=document.getElementById('treatGrid');
+function renderTreat(cat){grid.innerHTML=treatments.filter(t=>cat==='All'||t[1]===cat).map(t=>
+`<div class="card"><div class="demo">${t[1]} · Demo price</div><h3>${t[0]}</h3><p>${t[3]}</p><p class="price">${money(t[2])}</p><button class="btn" onclick="bookThis('${t[0].replace(/'/g,"\\'")}')">Book this</button></div>`).join('')}
+cats.forEach((c,i)=>{const b=document.createElement('button');b.textContent=c;if(i===0)b.className='active';
+b.onclick=()=>{filters.querySelectorAll('button').forEach(x=>x.classList.remove('active'));b.classList.add('active');renderTreat(c)};filters.appendChild(b)});
+renderTreat('All');
+const sel=document.getElementById('bService');
+sel.innerHTML=treatments.map(t=>`<option>${t[0]} — ${money(t[2])} demo price</option>`).join('');
+function bookThis(name){const i=treatments.findIndex(t=>t[0]===name);if(i>=0)sel.selectedIndex=i;showPage('book')}
+document.getElementById('bDate').min=new Date().toISOString().split('T')[0];
+document.getElementById('bookForm').addEventListener('submit',e=>{e.preventDefault();
+const v=id=>document.getElementById(id).value.trim();
+const text=`Hello Dimariyo Beauty Planet, I want to book a treatment.%0A%0AName: ${encodeURIComponent(v('bName'))}%0APhone: ${encodeURIComponent(v('bPhone'))}%0ATreatment: ${encodeURIComponent(v('bService'))}%0ADate: ${encodeURIComponent(v('bDate'))}%0ATime: ${encodeURIComponent(v('bTime'))}%0APeople: ${encodeURIComponent(v('bPeople'))}%0ANote: ${encodeURIComponent(v('bNote')||'None')}`;
+document.getElementById('bookMsg').textContent='Opening WhatsApp with your booking ready to send.';
+window.open(`https://wa.me/${WA}?text=${text}`,'_blank')});
+const testiHTML=testimonials.map(t=>`<div class="card"><div class="stars">★★★★★</div><p class="testi">“${t[0]}”</p><p><b>${t[1]}</b></p></div>`).join('');
+document.getElementById('testiHome').innerHTML=testiHTML;document.getElementById('testiAbout').innerHTML=testiHTML;
+const log=document.getElementById('chatLog');let greeted=false;
+function toggleChat(){const c=document.getElementById('chat');c.classList.toggle('open');
+if(c.classList.contains('open')&&!greeted){greeted=true;addMsg('Hello, welcome to Dimariyo Beauty Planet Jos. Ask me about treatments, prices, booking, location or hours.','bot')}}
+function addMsg(t,cls){const d=document.createElement('div');d.className='msg '+cls;d.textContent=t;log.appendChild(d);log.scrollTop=log.scrollHeight}
+function answer(q){q=q.toLowerCase();
+if(q.includes('price')||q.includes('cost'))return 'Demo prices: facials from ₦15,000, massage from ₦20,000, pedicure ₦6,000, packages from ₦45,000. The spa confirms final price on WhatsApp.';
+if(q.includes('book')||q.includes('appointment'))return 'Tap Book at the top, choose treatment, date and time, then send on WhatsApp. We confirm your slot.';
+if(q.includes('where')||q.includes('location')||q.includes('address'))return 'We are at No. 2A/2B Ninzo Plaza, Kufang Miango Road by FDA Junction, Jos.';
+if(q.includes('hour')||q.includes('open')||q.includes('close'))return 'Monday to Saturday 9am to 7pm, Sunday 3pm to 8pm.';
+if(q.includes('acne')||q.includes('sunburn')||q.includes('dark'))return 'Our Acne & Sunburn Correction Facial is made for that. Book it and tell us your skin concern in the note.';
+if(q.includes('massage'))return 'We offer Swedish, deep tissue and hot stone massage. Demo prices from ₦20,000.';
+if(q.includes('facial'))return 'Facials include Signature, Acne & Sunburn Correction and Instant Glow. Demo prices from ₦15,000.';
+if(q.includes('package')||q.includes('couple'))return 'Glow, Relax & Unwind and Couples / Friends packages are on the Treatments page under Packages.';
+return 'We offer facials, massage, body scrubbing and steaming, jacuzzi bath, waxing, nails and pamper packages in Jos. Tap Treatments to see all, or Book to reserve your time.'}
+function ask(q){addMsg(q,'me');setTimeout(()=>addMsg(answer(q),'bot'),350)}
+function sendChat(){const i=document.getElementById('chatInput');if(!i.value.trim())return;ask(i.value.trim());i.value=''}
+document.getElementById('chatInput').addEventListener('keydown',e=>{if(e.key==='Enter')sendChat()});
+</script></body></html>
