@@ -1,0 +1,110 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Deluxe Homes | AI Guest Enquiry Demo</title>
+<meta name="description" content="Personalised AI automation demo for Deluxe Homes, Dubai.">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Inter,Arial,sans-serif;background:#0b1220;color:#f5f1e8}
+a{color:inherit}.wrap{max-width:1180px;margin:auto;padding:22px}
+header{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:10px 0 22px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:12px}.mark{width:52px;height:52px;border:2px solid #c9a45c;border-radius:14px;display:grid;place-items:center;font-family:Georgia,serif;font-size:26px;color:#c9a45c;background:#111c30}
+.logo b{font-family:Georgia,serif;font-size:28px}.logo small{display:block;color:#cbbd97;letter-spacing:.18em;text-transform:uppercase;font-size:11px;margin-top:3px}
+.btn{background:#c9a45c;color:#131a29;border:0;border-radius:999px;padding:13px 20px;font-weight:800;text-decoration:none;cursor:pointer;display:inline-block}
+.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:26px;align-items:start}
+.heroimg{width:100%;height:300px;object-fit:cover;border-radius:24px;border:1px solid #2a3a56}
+h1{font-family:Georgia,serif;font-size:clamp(38px,6vw,68px);line-height:.98;margin:18px 0}h1 span{color:#c9a45c}
+.lead{font-size:19px;line-height:1.65;color:#ddd6c4}.chips{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0}.chip{border:1px solid #33496e;border-radius:999px;padding:9px 13px;background:#101b2e}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:24px}.stat{background:#101b2e;border:1px solid #26395a;border-radius:18px;padding:18px}.stat b{font-size:28px;color:#c9a45c;display:block}.stat span{color:#d8d0ba}
+.phone{background:#e9e2d2;color:#172727;border-radius:30px;overflow:hidden;box-shadow:0 24px 70px #0008}
+.chathead{background:#075e54;color:white;padding:16px 18px;display:flex;gap:12px;align-items:center}.avatar{width:46px;height:46px;border-radius:50%;background:#c9a45c;color:#131a29;display:grid;place-items:center;font-weight:900}
+.chathead small{display:block;color:#d9f4ee}.chat{height:520px;overflow:auto;padding:18px;background:linear-gradient(#e9e2d2,#ded3bd)}
+.msg{max-width:84%;padding:12px 14px;border-radius:16px;margin:10px 0;line-height:1.45;box-shadow:0 2px 5px #0002;white-space:pre-line}
+.bot{background:white;border-top-left-radius:4px}.guest{background:#d9fdd3;margin-left:auto;border-top-right-radius:4px}.sys{background:#fff3cd;margin:auto;text-align:center;font-size:13px}
+.quick{display:flex;flex-wrap:wrap;gap:8px;padding:12px;background:#f5efe1}.quick button{border:1px solid #075e54;color:#075e54;background:white;border-radius:999px;padding:9px 12px;cursor:pointer;font-weight:700}
+.inputrow{display:flex;gap:8px;padding:12px;background:#f5efe1}.inputrow input{flex:1;border:1px solid #c9bda2;border-radius:999px;padding:13px 16px;font-size:16px;min-width:0}.send{background:#075e54;color:white;border:0;border-radius:50%;width:48px;height:48px;font-size:20px;cursor:pointer;flex:none}
+h2.sec{font-family:Georgia,serif;font-size:36px;margin:44px 0 6px}.sub{color:#cfc5aa;line-height:1.6}
+.listings{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:22px}
+.listing{background:#101b2e;border:1px solid #26395a;border-radius:22px;overflow:hidden}.listing img{width:100%;height:200px;object-fit:cover;display:block}
+.listing div{padding:18px}.listing h3{margin:0 0 8px;font-family:Georgia,serif;font-size:21px}.listing p{color:#cfc5aa;line-height:1.55;margin:0 0 14px}
+.listing button{background:#c9a45c;color:#131a29;border:0;border-radius:999px;padding:10px 16px;font-weight:800;cursor:pointer}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:26px}.card{background:#101b2e;border:1px solid #26395a;border-radius:24px;padding:24px}
+.card h2{font-family:Georgia,serif;font-size:30px;margin:0 0 16px}.row{display:flex;justify-content:space-between;gap:14px;padding:11px 0;border-bottom:1px solid #223454}.row span{color:#cfc5aa;text-align:right}
+.timeline{list-style:none;padding:0;margin:0}.timeline li{padding:12px 0 12px 34px;position:relative;color:#ddd6c4}.timeline li:before{content:"○";position:absolute;left:4px;color:#c9a45c;font-size:22px}.timeline li.done:before{content:"●"}.timeline b{color:white}
+.note{font-size:14px;color:#cfc5aa;line-height:1.6}footer{text-align:center;padding:34px 10px;color:#cfc5aa}
+@media(max-width:900px){.hero,.grid,.listings{grid-template-columns:1fr}.chat{height:480px}}
+</style></head><body><div class="wrap">
+<header><div class="logo"><div class="mark">D</div><div><b>Deluxe Homes</b><small>Dubai holiday homes</small></div></div>
+<a class="btn" href="mailto:georgekoncept@gmail.com?subject=Deluxe%20Homes%20AI%20system">Email George</a></header>
+
+<section class="hero"><div>
+<img class="heroimg" src="https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=1400&q=80" alt="Dubai skyline">
+<h1>Every guest enquiry answered in <span>under 60 seconds.</span></h1>
+<p class="lead">This demo was built for Deluxe Homes. When a guest asks about dates, price or check in at night, the system replies on WhatsApp right away, qualifies the stay, and only holds a home after your team confirms price and availability.</p>
+<div class="chips"><span class="chip">Business Bay</span><span class="chip">Downtown Dubai</span><span class="chip">Palm Jumeirah</span><span class="chip">Dubai Marina</span><span class="chip">Sobha Hartland</span></div>
+<div class="stats"><div class="stat"><b>&lt;60s</b><span>first reply, day or night</span></div><div class="stat"><b>24/7</b><span>guest questions answered</span></div><div class="stat"><b>100%</b><span>enquiries logged for follow up</span></div></div>
+<p class="note" style="margin-top:18px">Try the chat. Tap a home below or type your dates, and watch how it collects the guest name before any reservation is held.</p>
+</div>
+
+<div class="phone"><div class="chathead"><div class="avatar">DH</div><div><b>Deluxe Homes</b><small>online, replies in under 60 seconds</small></div></div>
+<div class="chat" id="chat"></div>
+<div class="quick">
+<button onclick="quick('I need a 2 bedroom in Business Bay this weekend')">2 bedroom, Business Bay</button>
+<button onclick="quick('Do you have a home near Dubai Mall?')">Near Dubai Mall</button>
+<button onclick="quick('What time is check in?')">Check in time</button>
+</div>
+<div class="inputrow"><input id="inp" placeholder="Type as a guest..." onkeydown="if(event.key==='Enter')send()"><button class="send" onclick="send()" aria-label="Send">&#10148;</button></div>
+</div></section>
+
+<h2 class="sec">Homes your guests ask about</h2>
+<p class="sub">Tap Ask about this home and the chat starts the enquiry for that exact home.</p>
+<section class="listings">
+<article class="listing"><img src="https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=1200&q=80" alt="Aykon Tower apartment"><div><h3>Aykon Tower, Business Bay</h3><p>Studio to 3 bedroom homes near Dubai Canal, Safa Park and Downtown. Sky deck pool and gym.</p><button onclick="ask('Aykon Tower in Business Bay')">Ask about this home</button></div></article>
+<article class="listing"><img src="https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?auto=format&fit=crop&w=1200&q=80" alt="Downtown apartment"><div><h3>Act One Act Two, Downtown</h3><p>2 bedroom homes in the Opera District, steps from Dubai Opera, Dubai Mall and Burj Khalifa.</p><button onclick="ask('Act One Act Two in Downtown Dubai')">Ask about this home</button></div></article>
+<article class="listing"><img src="https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?auto=format&fit=crop&w=1200&q=80" alt="Paramount tower apartment"><div><h3>DAMAC Towers by Paramount</h3><p>Serviced apartments in Business Bay with skyline views, minutes from Downtown attractions.</p><button onclick="ask('DAMAC Towers by Paramount')">Ask about this home</button></div></article>
+<article class="listing"><img src="https://images.unsplash.com/photo-1493809842364-78817add7ffb?auto=format&fit=crop&w=1200&q=80" alt="Sobha Hartland home"><div><h3>Sobha Hartland Greens</h3><p>Calm, green community living in Mohammed Bin Rashid City. Good for longer family stays.</p><button onclick="ask('Sobha Hartland Greens')">Ask about this home</button></div></article>
+<article class="listing"><img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=1200&q=80" alt="Luxury Dubai home"><div><h3>Palm Jumeirah homes</h3><p>Beach side stays for guests who want the Palm, with concierge and housekeeping support.</p><button onclick="ask('a Palm Jumeirah home')">Ask about this home</button></div></article>
+<article class="listing"><img src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1200&q=80" alt="Dubai Marina home"><div><h3>Dubai Marina homes</h3><p>Marina and JBR stays close to the beach, dining and nightlife your guests come for.</p><button onclick="ask('a Dubai Marina home')">Ask about this home</button></div></article>
+</section>
+
+<section class="grid">
+<div class="card"><h2>What your team sees</h2>
+<div class="row"><b>Guest</b><span id="dName">waiting</span></div>
+<div class="row"><b>Home asked about</b><span id="dHome">waiting</span></div>
+<div class="row"><b>Dates</b><span id="dDates">waiting</span></div>
+<div class="row"><b>Guests</b><span id="dGuests">waiting</span></div>
+<div class="row"><b>Status</b><span id="dStatus">new enquiry</span></div>
+<p class="note">Every enquiry lands in one simple dashboard your team can open on a phone. Nothing sits unread in a chat thread.</p></div>
+<div class="card"><h2>How a booking is handled</h2>
+<ul class="timeline">
+<li class="done"><b>Reply in under 60 seconds.</b> The guest hears back before they message the next company.</li>
+<li><b>Qualify the stay.</b> Dates, guests, area and budget, in plain friendly questions.</li>
+<li><b>Name before any hold.</b> No home is held for an unnamed guest.</li>
+<li><b>Team confirms first.</b> Real price and availability are checked with your team before anything is quoted.</li>
+<li><b>Guest kept warm.</b> Friendly updates about their stay while your team confirms.</li>
+<li><b>Logged and followed up.</b> Every enquiry is saved, so quiet guests get one polite follow up.</li>
+</ul></div>
+</section>
+
+<footer><p>Built for Deluxe Homes by George. One dashboard, your accounts, your data.</p>
+<a class="btn" href="mailto:georgekoncept@gmail.com?subject=Deluxe%20Homes%20AI%20system">Email George: georgekoncept@gmail.com</a></footer>
+</div>
+<script>
+const chat=document.getElementById('chat');let step=0,home='';
+function add(t,c){const d=document.createElement('div');d.className='msg '+c;d.textContent=t;chat.appendChild(d);chat.scrollTop=chat.scrollHeight;return d}
+function bot(t,delay){setTimeout(()=>add(t,'bot'),delay||700)}
+function setDash(id,v){document.getElementById(id).textContent=v}
+add('Hello, welcome to Deluxe Homes. I can help you find a home in Dubai and check dates for you. Which area are you thinking of, Business Bay, Downtown, Palm Jumeirah or Marina?','bot');
+function ask(h){home=h;setDash('dHome',h);add('Hi, I am interested in '+h+'. Is it available?','guest');
+bot('Great choice. '+h+' is one of our most asked about homes. What dates are you planning, and how many guests will stay?');step=1}
+function quick(t){document.getElementById('inp').value=t;send()}
+function send(){const i=document.getElementById('inp');const t=i.value.trim();if(!t)return;i.value='';add(t,'guest');reply(t)}
+function reply(t){const low=t.toLowerCase();
+if(low.includes('check in')||low.includes('check-in')){bot('Check in is usually from 3pm and check out by noon, and our team confirms the exact times for your home before you arrive. Would you like me to check a home for your dates?');return}
+if(step===0){home=t;setDash('dHome',t);bot('Thank you. What dates are you planning, and how many guests will stay?');step=1;return}
+if(step===1){setDash('dDates',t);setDash('dGuests','in chat');bot('Perfect, thank you. Before I hold anything, may I have your full name please? We only hold a home once we have the guest name.');step=2;return}
+if(step===2){setDash('dName',t);setDash('dStatus','checking with team');
+bot('Thank you, '+t.split(' ')[0]+'. I am checking the real price and availability with the Deluxe Homes team now, so I do not quote you a wrong price.');
+setTimeout(()=>add('System: enquiry logged in the dashboard. Team asked to confirm price and availability.','sys'),1600);
+setTimeout(()=>bot('While the team confirms, tell me what matters most for this stay. A pool, a sea view, or being close to Dubai Mall? I will pass it to the team so they match you well.'),2600);
+setTimeout(()=>{bot('Good news. The team has confirmed availability for your dates. I have sent the confirmed price and the next step to reserve in this chat. Your enquiry is saved, so if you need time to decide, we will follow up once, politely.');setDash('dStatus','confirmed, awaiting guest')},5200);
+step=3;return}
+bot('Thank you, I have noted that for the team. Anything else about your stay I should pass on?')}
+</script></body></html>
