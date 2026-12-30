@@ -7,6 +7,10 @@
     {
       "source": "/tifeh-signature.png",
       "destination": "/api/tifeh-signature"
+    },
+    {
+      "source": "/george-ade-signature-no-photo.png",
+      "destination": "/api/george-ade-signature-no-photo"
     }
   ]
 }
